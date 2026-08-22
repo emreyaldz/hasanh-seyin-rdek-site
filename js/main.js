@@ -388,6 +388,148 @@
   if (dokunmatikMQ.addEventListener) dokunmatikMQ.addEventListener('change', telDurumu);
   else if (dokunmatikMQ.addListener) dokunmatikMQ.addListener(telDurumu);
 
+  /* -----------------------------------------------------------
+     10) Çerez ve dış hizmet tercihleri
+         Google Haritalar açık izin verilmeden yüklenmez.
+     ----------------------------------------------------------- */
+  var cerezAnahtari = 'hho-cookie-consent-v1';
+  var cerezSuresi = 180 * 24 * 60 * 60 * 1000;
+  var cerezTercihi = null;
+
+  function cerezOku() {
+    try {
+      var ham = window.localStorage.getItem(cerezAnahtari);
+      if (!ham) return null;
+      var kayit = JSON.parse(ham);
+      if (kayit.surum !== 1 || !kayit.son || kayit.son < Date.now()) {
+        window.localStorage.removeItem(cerezAnahtari);
+        return null;
+      }
+      return kayit;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function cerezYaz(disHizmetler) {
+    cerezTercihi = {
+      surum: 1,
+      disHizmetler: Boolean(disHizmetler),
+      tarih: new Date().toISOString(),
+      son: Date.now() + cerezSuresi
+    };
+    try { window.localStorage.setItem(cerezAnahtari, JSON.stringify(cerezTercihi)); }
+    catch (e) { /* Tercih bu oturum boyunca bellekte kalır. */ }
+  }
+
+  var cerezBant = document.createElement('aside');
+  cerezBant.className = 'cerez-bant';
+  cerezBant.setAttribute('aria-label', 'Çerez tercihleri');
+  cerezBant.innerHTML =
+    '<div class="cerez-metin">' +
+      '<strong>Gizliliğiniz sizin kontrolünüzde</strong>' +
+      '<p>Tercihinizi hatırlamak için zorunlu yerel depolama kullanıyoruz. Google Haritalar yalnızca izin verirseniz yüklenir. <a href="cerez-politikasi.html">Ayrıntılı bilgi</a></p>' +
+    '</div>' +
+    '<div class="cerez-eylemler">' +
+      '<button type="button" class="cerez-eylem" data-cerez-kabul>Tümünü kabul et</button>' +
+      '<button type="button" class="cerez-eylem" data-cerez-reddet>Tümünü reddet</button>' +
+      '<button type="button" class="cerez-eylem" data-cerez-ayarla>Tercihler</button>' +
+    '</div>';
+
+  var cerezKatman = document.createElement('div');
+  cerezKatman.className = 'cerez-katman';
+  cerezKatman.hidden = true;
+  cerezKatman.innerHTML =
+    '<section class="cerez-panel" role="dialog" aria-modal="true" aria-labelledby="cerez-baslik">' +
+      '<div class="cerez-panel-bas">' +
+        '<div><span class="etiket">Gizlilik</span><h2 id="cerez-baslik">Çerez tercihleri</h2></div>' +
+        '<button type="button" class="cerez-kapat" aria-label="Tercihleri kapat" data-cerez-kapat>&times;</button>' +
+      '</div>' +
+      '<p>Sitenin çalışması için gerekli depolama daima açıktır. Dış hizmetleri dilediğiniz zaman açıp kapatabilirsiniz.</p>' +
+      '<div class="cerez-secim">' +
+        '<div><strong>Zorunlu depolama</strong><small>Seçiminizi altı ay süreyle hatırlar. Reklam veya analiz amacıyla kullanılmaz.</small></div>' +
+        '<span class="cerez-sabit-etiket">Her zaman açık</span>' +
+      '</div>' +
+      '<div class="cerez-secim">' +
+        '<div><strong>Google Haritalar</strong><small>İletişim sayfasındaki haritayı yükler. Google teknik verileri ve kendi çerezlerini işleyebilir.</small></div>' +
+        '<label class="cerez-anahtar"><span class="gizle-gorsel">Google Haritalar izni</span><input type="checkbox" data-cerez-harita><span aria-hidden="true"></span></label>' +
+      '</div>' +
+      '<div class="cerez-panel-alt">' +
+        '<button type="button" class="dugme hayalet" data-cerez-panel-reddet>Tümünü reddet</button>' +
+        '<button type="button" class="dugme" data-cerez-kaydet>Tercihleri kaydet</button>' +
+      '</div>' +
+    '</section>';
+
+  document.body.appendChild(cerezBant);
+  document.body.appendChild(cerezKatman);
+
+  var cerezHarita = cerezKatman.querySelector('[data-cerez-harita]');
+  var cerezOncekiOdak = null;
+
+  function haritalariUygula(izinli) {
+    secT('[data-harita]').forEach(function (kap) {
+      var cerceve = kap.querySelector('iframe[data-cerez-src]');
+      if (!cerceve) return;
+      if (izinli) {
+        if (!cerceve.getAttribute('src')) cerceve.setAttribute('src', cerceve.getAttribute('data-cerez-src'));
+        cerceve.hidden = false;
+        kap.classList.add('harita-aktif');
+      } else {
+        cerceve.removeAttribute('src');
+        cerceve.hidden = true;
+        kap.classList.remove('harita-aktif');
+      }
+    });
+  }
+
+  function cerezKaydet(disHizmetler) {
+    cerezYaz(disHizmetler);
+    haritalariUygula(disHizmetler);
+    cerezBant.classList.remove('goster');
+    cerezKapat();
+  }
+
+  function cerezAc() {
+    cerezOncekiOdak = document.activeElement;
+    cerezHarita.checked = Boolean(cerezTercihi && cerezTercihi.disHizmetler);
+    cerezKatman.hidden = false;
+    window.requestAnimationFrame(function () { cerezKatman.querySelector('[data-cerez-kapat]').focus(); });
+  }
+
+  function cerezKapat() {
+    if (cerezKatman.hidden) return;
+    cerezKatman.hidden = true;
+    if (cerezOncekiOdak && cerezOncekiOdak.focus) cerezOncekiOdak.focus();
+  }
+
+  cerezBant.querySelector('[data-cerez-kabul]').addEventListener('click', function () { cerezKaydet(true); });
+  cerezBant.querySelector('[data-cerez-reddet]').addEventListener('click', function () { cerezKaydet(false); });
+  cerezBant.querySelector('[data-cerez-ayarla]').addEventListener('click', cerezAc);
+  cerezKatman.querySelector('[data-cerez-kapat]').addEventListener('click', cerezKapat);
+  cerezKatman.querySelector('[data-cerez-panel-reddet]').addEventListener('click', function () { cerezKaydet(false); });
+  cerezKatman.querySelector('[data-cerez-kaydet]').addEventListener('click', function () { cerezKaydet(cerezHarita.checked); });
+  cerezKatman.addEventListener('click', function (e) { if (e.target === cerezKatman) cerezKapat(); });
+
+  secT('[data-cerez-tercihleri]').forEach(function (dugme) { dugme.addEventListener('click', cerezAc); });
+  secT('[data-harita-ac]').forEach(function (dugme) {
+    dugme.addEventListener('click', function () { cerezKaydet(true); });
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (cerezKatman.hidden) return;
+    if (e.key === 'Escape') { cerezKapat(); return; }
+    if (e.key !== 'Tab') return;
+    var odaklar = secT('.cerez-panel button,.cerez-panel input').filter(function (el) { return !el.disabled; });
+    if (!odaklar.length) return;
+    var ilk = odaklar[0], son = odaklar[odaklar.length - 1];
+    if (e.shiftKey && document.activeElement === ilk) { e.preventDefault(); son.focus(); }
+    else if (!e.shiftKey && document.activeElement === son) { e.preventDefault(); ilk.focus(); }
+  });
+
+  cerezTercihi = cerezOku();
+  haritalariUygula(Boolean(cerezTercihi && cerezTercihi.disHizmetler));
+  if (!cerezTercihi) window.requestAnimationFrame(function () { cerezBant.classList.add('goster'); });
+
   /* ---------- Alt bilgi yılı ---------- */
   var yil = secH('[data-yil]');
   if (yil) yil.textContent = new Date().getFullYear();

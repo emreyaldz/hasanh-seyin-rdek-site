@@ -145,12 +145,17 @@
       </div>
     </div>
 
-    <div class="harita bel bel-gec">
+    <div class="harita bel bel-gec" data-harita>
       <!-- TODO: Google Haritalar'daki işletme kaydı gelince embed linkini güncelle -->
+      <div class="harita-onay">
+        <strong>Google Haritalar kapalı</strong>
+        <p>Haritayı görüntülemek için dış hizmetlere izin vermeniz gerekir.</p>
+        <button type="button" class="dugme kucuk" data-harita-ac>Haritayı etkinleştir</button>
+      </div>
       <iframe
         title="Klinik konumu — Subaşı Mahallesi, Samandağ Caddesi No: 226"
-        src="https://maps.google.com/maps?q=Suba%C5%9F%C4%B1%20Mahallesi%20Samanda%C4%9F%20Caddesi%20No%20226%20Antakya%20Hatay&t=&z=15&ie=UTF8&iwloc=&output=embed"
-        loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        data-cerez-src="https://maps.google.com/maps?q=Suba%C5%9F%C4%B1%20Mahallesi%20Samanda%C4%9F%20Caddesi%20No%20226%20Antakya%20Hatay&t=&z=15&ie=UTF8&iwloc=&output=embed"
+        loading="lazy" referrerpolicy="no-referrer-when-downgrade" hidden></iframe>
     </div>
   </div>
 </section>
@@ -217,6 +222,15 @@
         <a href="index.html#klinik">Kliniğimiz</a>
         <a href="sss.html">S.S.S.</a>
         <a href="iletisim.html">İletişim</a>
+      </nav>
+    </div>
+    <div>
+      <h4>Yasal</h4>
+      <nav class="alt-liste" aria-label="Yasal bağlantılar">
+        <a href="gizlilik-kvkk.html">Gizlilik ve KVKK</a>
+        <a href="cerez-politikasi.html">Çerez Politikası</a>
+        <a href="kullanim-kosullari.html">Kullanım Koşulları</a>
+        <button type="button" class="alt-buton" data-cerez-tercihleri>Çerez Tercihleri</button>
       </nav>
     </div>
     <div>
