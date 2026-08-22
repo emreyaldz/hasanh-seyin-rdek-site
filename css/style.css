@@ -241,19 +241,19 @@ p{ margin:0 0 1em; }
   transform:translateY(clamp(-18px,-1.2vw,-10px));
 }
 .kahraman h1 .sat{
-  display:block; overflow:hidden;
+  display:block; overflow:visible;
 }
 .kahraman h1 .sat:last-child{
   /* Son satırdaki ş harfinin alt uzantısı kesilmesin ve alttaki metne taşmasın. */
   padding-bottom:.16em;
 }
 .kahraman h1 .sat > span{
-  display:block; transform:translateY(105%);
+  display:block; opacity:0; transform:translateY(.45em);
   animation:satirKalk 1.15s var(--egri) forwards;
 }
 .kahraman h1 .sat:nth-child(1) > span{ animation-delay:.35s; }
 .kahraman h1 .sat:nth-child(2) > span{ animation-delay:.47s; }
-@keyframes satirKalk{ to{ transform:translateY(0); } }
+@keyframes satirKalk{ to{ opacity:1; transform:translateY(0); } }
 .kahraman h1 em{ font-style:normal; color:var(--mavi-acik); }
 
 .kahraman-alt{
