@@ -15,6 +15,7 @@
      ----------------------------------------------------------- */
   var bar = secH('.bar');
   var tersBolgeler = secT('[data-bar="ters"]');
+  var kaydirIpucu = secH('.kaydir-ipucu');
   var sonY = 0;
 
   function barGuncelle(y) {
@@ -96,6 +97,7 @@
   function dongu() {
     var y = window.scrollY || window.pageYOffset;
     barGuncelle(y);
+    if (kaydirIpucu) kaydirIpucu.classList.toggle('gizli', y > 16);
     paralaksGuncelle();
     manifestoGuncelle();
     beklemede = false;
@@ -187,13 +189,17 @@
       if (e.pointerType !== 'mouse') return;
       suruklaniyor = true; mesafe = 0;
       baslangicX = e.clientX; baslangicKaydirma = ray.scrollLeft;
-      ray.setPointerCapture(e.pointerId);
     });
     ray.addEventListener('pointermove', function (e) {
       if (!suruklaniyor) return;
       var fark = e.clientX - baslangicX;
-      if (Math.abs(fark) > 4) ray.classList.add('suruklenirken');
-      mesafe = Math.abs(fark);
+      if (Math.abs(fark) > 4) {
+        ray.classList.add('suruklenirken');
+        // Normal tıklamayı bozmamak için işaretçiyi ancak gerçek sürükleme
+        // başladıktan sonra raya bağla.
+        if (!ray.hasPointerCapture(e.pointerId)) ray.setPointerCapture(e.pointerId);
+      }
+      mesafe = Math.max(mesafe, Math.abs(fark));
       ray.scrollLeft = baslangicKaydirma - fark;
     });
     var birak = function (e) {
@@ -204,6 +210,7 @@
     };
     ray.addEventListener('pointerup', birak);
     ray.addEventListener('pointercancel', birak);
+    ray.addEventListener('dragstart', function (e) { e.preventDefault(); });
     ray.addEventListener('click', function (e) {
       if (mesafe > 6) { e.preventDefault(); e.stopPropagation(); mesafe = 0; }
     }, true);
@@ -232,17 +239,29 @@
       oncekiOdak = document.activeElement;
       goster(i);
       buyutec.classList.add('acik');
+      buyutec.setAttribute('aria-hidden', 'false');
       document.body.style.overflow = 'hidden';
       btKapat.focus();
     };
     var kapat = function () {
       buyutec.classList.remove('acik');
+      buyutec.setAttribute('aria-hidden', 'true');
       document.body.style.overflow = '';
       if (oncekiOdak) oncekiOdak.focus();
       setTimeout(function () { if (!buyutec.classList.contains('acik')) btGorsel.removeAttribute('src'); }, 420);
     };
 
-    kareler.forEach(function (k, i) { k.addEventListener('click', function () { ac(i); }); });
+    kareler.forEach(function (k, i) {
+      k.addEventListener('click', function (e) {
+        e.preventDefault();
+        ac(i);
+      });
+      k.addEventListener('keydown', function (e) {
+        if (e.key !== ' ') return;
+        e.preventDefault();
+        ac(i);
+      });
+    });
     btKapat.addEventListener('click', kapat);
     buyutec.querySelector('.bt-ok.geri').addEventListener('click', function () { goster(sira - 1); });
     buyutec.querySelector('.bt-ok.ileri').addEventListener('click', function () { goster(sira + 1); });
