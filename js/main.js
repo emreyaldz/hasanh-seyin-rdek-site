@@ -36,7 +36,6 @@
      ----------------------------------------------------------- */
   var bar = secH('.bar');
   var tersBolgeler = secT('[data-bar="ters"]');
-  var kaydirIpucu = secH('.kaydir-ipucu');
   var sonY = 0;
 
   function barGuncelle(y) {
@@ -118,7 +117,6 @@
   function dongu() {
     var y = window.scrollY || window.pageYOffset;
     barGuncelle(y);
-    if (kaydirIpucu) kaydirIpucu.classList.toggle('gizli', y > 16);
     paralaksGuncelle();
     manifestoGuncelle();
     beklemede = false;

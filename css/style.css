@@ -239,8 +239,10 @@ p{ margin:0 0 1em; }
 .kahraman h1{ margin:0 0 26px; }
 .kahraman h1 .sat{
   display:block; overflow:hidden;
-  /* Başlık animasyonunun kesme alanında ş/ç gibi harflerin alt uzantıları kaybolmasın. */
-  padding-bottom:.12em; margin-bottom:-.12em;
+}
+.kahraman h1 .sat:last-child{
+  /* Son satırdaki ş harfinin alt uzantısı kesilmesin ve alttaki metne taşmasın. */
+  padding-bottom:.16em;
 }
 .kahraman h1 .sat > span{
   display:block; transform:translateY(105%);
@@ -258,27 +260,6 @@ p{ margin:0 0 1em; }
 }
 @keyframes yumusakGir{ to{ opacity:1; transform:none; } }
 .kahraman-alt .giris{ max-width:44ch; margin:0; }
-
-.kaydir-ipucu{
-  position:absolute; left:50%; bottom:16px; transform:translate(-50%,10px);
-  display:flex; flex-direction:column; align-items:center; gap:8px;
-  font-size:.68rem; letter-spacing:.16em; text-transform:uppercase;
-  color:rgba(255,255,255,.5);
-  opacity:0; animation:kaydirGir 1s var(--egri) 1.4s forwards;
-  transition:opacity .35s var(--egri-yumusak), transform .35s var(--egri-yumusak);
-}
-.kaydir-ipucu.gizli{
-  animation:none; opacity:0; transform:translate(-50%,10px); pointer-events:none;
-}
-@keyframes kaydirGir{ to{ opacity:1; transform:translate(-50%,0); } }
-.kaydir-ipucu i{
-  width:1px; height:34px; background:linear-gradient(180deg, rgba(255,255,255,.6), transparent);
-  animation:cizgiKay 2.2s ease-in-out infinite;
-}
-@keyframes cizgiKay{
-  0%,100%{ transform:scaleY(.35); transform-origin:top; opacity:.35; }
-  50%    { transform:scaleY(1);   transform-origin:top; opacity:1; }
-}
 
 /* ===========================================================
    BÖLÜM ORTAKLARI
@@ -736,7 +717,6 @@ a.ikart-wa:hover{ border-color:rgba(37,211,102,.8); box-shadow:0 24px 54px -32px
 
   .kahraman{ min-height:92svh; }
   .kahraman-alt{ flex-direction:column; align-items:flex-start; gap:26px; }
-  .kaydir-ipucu{ display:none; }
 
   /* vw kullanmak sart: minmax(0,%) alt siniri 0 oldugu icin tarayici
      sutunlari cokertip kartlari 62px'e dusuruyordu. */
@@ -799,13 +779,12 @@ a.ikart-wa:hover{ border-color:rgba(37,211,102,.8); box-shadow:0 24px 54px -32px
   }
   .js .bel{ opacity:1; transform:none; }
   .kahraman-fon img,.kahraman h1 .sat > span,.kahraman-alt{ opacity:1; transform:none; }
-  .kaydir-ipucu{ opacity:1; transform:translate(-50%,0); }
   .paralaks img,.genis-gorsel img{ transform:none !important; }
   .manifesto .kelime{ color:var(--metin); }
 }
 
 @media print{
-  .bar,.mobil-cubuk,.instagram-sabit,.buyutec,.menu-perde,.kaydir-ipucu,.harita,.cerez-bant,.cerez-katman{ display:none !important; }
+  .bar,.mobil-cubuk,.instagram-sabit,.buyutec,.menu-perde,.harita,.cerez-bant,.cerez-katman{ display:none !important; }
   .js .bel{ opacity:1; transform:none; }
   body{ padding:0; }
 }
