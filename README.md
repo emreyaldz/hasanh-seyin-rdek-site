@@ -3,6 +3,22 @@
 Üç sayfalık tanıtım sitesi. Düz HTML + CSS + JavaScript; derleme adımı yok,
 dosyaları GitHub'a atmak yayınlamak için yeterli.
 
+**Tasarım:** koyu zemin, büyük tipografi, kaydırmaya bağlı hareket. Kütüphane
+kullanılmıyor; tüm animasyonlar `transform` üzerinden ve tek bir `requestAnimationFrame`
+döngüsünde çalışıyor.
+
+| Hareket | Nerede | Nasıl |
+|---|---|---|
+| Kahraman görselin açılışta yakınlaşması | `index.html` üst bölüm | CSS `@keyframes` |
+| Başlığın satır satır aşağıdan gelmesi | `index.html` `h1` | CSS `@keyframes` + `overflow:hidden` |
+| Kaydırdıkça kelimelerin koyulaşması | Manifesto bölümü | `main.js` → manifestoGuncelle |
+| Görsellerin kabından yavaş kayması | Hakkında + geniş görsel | `main.js` → paralaksGuncelle |
+| Bölümlerin belirerek yerleşmesi | `.bel` sınıflı her öğe | IntersectionObserver |
+| Üst barın gizlenip görünmesi, koyu bölümde beyaza dönmesi | Tüm sayfalar | `main.js` → barGuncelle |
+| Yatay kaydırmalı raylar (hizmetler, galeri) | `index.html` | `scroll-snap` + sürükleme |
+
+`prefers-reduced-motion` açıksa hareketlerin tamamı devre dışı kalıyor.
+
 ## Klasör yapısı
 
 ```
@@ -135,6 +151,21 @@ Galeri görselleri için ayrıca `760px`'lik bir `-sm.webp` sürümü üretilmel
   sağlıyor; başka bir butona da aynı davranış isteniyorsa o özniteliği eklemek yeterli.
 - Ayrım ekran genişliğine değil `(hover: none), (pointer: coarse)` medya sorgusuna
   bakar; yani tarayıcıyı küçültmek bağlantıyı geri getirmez, gerçek dokunmatik cihaz gerekir.
+
+## Paralaks nasıl ayarlanır
+
+Bir görselin kaydırmayla kayması için kabına `data-paralaks="8"` yazılır — bu değer
+**kabın yüksekliğinin yüzdesi** demektir, piksel değil. Görselin `scale()` değeriyle
+kazandığı taşma payı bu yüzdeden büyük olmak zorunda, yoksa kaydırınca kenarda boşluk
+görünür:
+
+| Öğe | Paralaks | Görsel ölçeği | Taşma payı |
+|---|---|---|---|
+| `.cerceve.paralaks` | %8 | `scale(1.20)` | %10 |
+| `.genis-gorsel` | %10 | `scale(1.24)` | %12 |
+
+Yüzde kullanmak şart: sabit piksel değeri, kabın yüksekliği ekrana göre değiştiği için
+dar ekranlarda boşluk açıyordu.
 
 ## Notlar
 

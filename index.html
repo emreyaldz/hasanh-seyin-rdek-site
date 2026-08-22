@@ -5,13 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Fzt. Hasan Hüseyin Ördek | Fizik Tedavi ve Klinik Pilates — Antakya</title>
 <meta name="description" content="Antakya'da fizik tedavi, rehabilitasyon ve klinik pilates. Bel ve boyun fıtığı, skolyoz, manuel terapi, nörolojik ve ortopedik rehabilitasyon. Randevu: 0539 488 21 76">
-<meta name="theme-color" content="#0F2E5F">
+<meta name="theme-color" content="#08090C">
 
-<!-- TODO (domain bağlandıktan sonra): aşağıdaki iki satırın başındaki yorumu kaldır
-     ve adresi gerçek domainle değiştir. Adres kesinleşmeden açılmamalı. -->
+<!-- TODO (domain bağlandıktan sonra): yorumu kaldır, adresi gerçek domainle değiştir -->
 <!-- <link rel="canonical" href="https://ORNEK-DOMAIN.com/"> -->
 
-<!-- Sosyal medyada link paylaşıldığında görünen kart -->
 <meta property="og:type" content="website">
 <meta property="og:locale" content="tr_TR">
 <meta property="og:title" content="Fzt. Hasan Hüseyin Ördek | Fizik Tedavi ve Klinik Pilates">
@@ -25,319 +23,366 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/hero.webp" fetchpriority="high">
 <link rel="stylesheet" href="css/style.css">
 
-<!-- JavaScript kapaliysa icerik gizli kalmasin: animasyonlar sadece js sinifi varken uygulanir -->
 <script>document.documentElement.className += ' js';</script>
 </head>
 <body>
 
-<a href="#icerik" class="skip-link">İçeriğe geç</a>
+<a href="#icerik" class="atla">İçeriğe geç</a>
 
-<!-- ================= ÜST BAR ================= -->
-<header class="site-header" id="header">
-  <div class="wrap header-inner">
-    <a href="#" class="logo" aria-label="Ana sayfa">
-      <span class="logo-mark" aria-hidden="true">
-        <svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="6.5" r="3.4" fill="currentColor"/><path d="M6 13.5h20M16 13v14M11 27l5-7 5 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </span>
-      <span class="logo-text">
-        <strong>Fzt. Hasan Hüseyin Ördek</strong>
-        <small>Fizik Tedavi ve Rehabilitasyon</small>
-      </span>
+<!-- ===================== ÜST BAR ===================== -->
+<header class="bar ters" id="bar">
+  <div class="bar-ic">
+    <a href="index.html" class="marka" aria-label="Ana sayfa">
+      <b>Fzt. Hasan Hüseyin Ördek</b>
+      <span>Fizik Tedavi ve Rehabilitasyon</span>
     </a>
 
-    <nav class="nav" id="nav" aria-label="Ana menü">
+    <nav class="menu" aria-label="Ana menü">
       <a href="#hakkinda">Hakkında</a>
       <a href="#hizmetler">Hizmetler</a>
       <a href="#pilates">Klinik Pilates</a>
       <a href="#klinik">Kliniğimiz</a>
       <a href="sss.html">S.S.S.</a>
       <a href="iletisim.html">İletişim</a>
-      <a href="https://wa.me/905394882176" target="_blank" rel="noopener" class="btn btn-primary nav-cta">Randevu Al</a>
+      <a href="https://wa.me/905394882176" target="_blank" rel="noopener" class="dugme kucuk menu-cta">Randevu Al</a>
     </nav>
 
-    <button class="nav-toggle" id="navToggle" aria-label="Menüyü aç" aria-expanded="false" aria-controls="nav">
-      <span></span><span></span><span></span>
+    <button class="menu-ac" aria-label="Menüyü aç" aria-expanded="false" aria-controls="perde">
+      <i></i><i></i>
     </button>
   </div>
 </header>
 
+<!-- Mobil tam ekran menü -->
+<nav class="menu-perde" id="perde" aria-label="Mobil menü">
+  <a href="#hakkinda">Hakkında</a>
+  <a href="#hizmetler">Hizmetler</a>
+  <a href="#pilates">Klinik Pilates</a>
+  <a href="#klinik">Kliniğimiz</a>
+  <a href="sss.html">S.S.S.</a>
+  <a href="iletisim.html">İletişim</a>
+  <div class="perde-alt">
+    <span>0539 488 21 76</span>
+    <span>Subaşı Mah. Samandağ Cad. No: 226, Antakya</span>
+  </div>
+</nav>
+
 <main id="icerik">
 
-<!-- ================= HERO ================= -->
-<section class="hero">
-  <div class="wrap hero-grid">
-    <div class="hero-text">
-      <p class="eyebrow">Antakya · Fizik Tedavi ve Rehabilitasyon</p>
-      <h1>Hareket<br><span class="accent">İyileştirir</span></h1>
-      <p class="lead">
-        Ağrınızın kaynağını değerlendiriyor, size özel bir tedavi ve egzersiz programı
-        planlıyoruz. Fizyoterapist eşliğinde, birebir seanslarla.
+<!-- ===================== KAHRAMAN ===================== -->
+<section class="kahraman" data-bar="ters">
+  <div class="kahraman-fon">
+    <img src="img/hero.webp" width="1200" height="1600"
+         alt="Klinik pilates stüdyosunda reformer ve cadillac aleti" fetchpriority="high">
+  </div>
+
+  <div class="wrap kahraman-ic">
+    <h1 class="dev">
+      <span class="sat"><span>Hareket</span></span>
+      <span class="sat"><span><em>iyileştirir.</em></span></span>
+    </h1>
+
+    <div class="kahraman-alt">
+      <p class="giris ters">
+        Antakya'da fizik tedavi, rehabilitasyon ve klinik pilates.
+        Ağrının kaynağını değerlendirip size özel bir program planlıyoruz —
+        birebir, fizyoterapist eşliğinde.
       </p>
-      <div class="hero-actions">
-        <a href="https://wa.me/905394882176" target="_blank" rel="noopener" class="btn btn-primary btn-lg">
-          <svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.48-1.77-1.66-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.48-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.06 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.86 9.86 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2z"/></svg>
-          WhatsApp'tan Yaz
+      <div class="dugmeler">
+        <a href="https://wa.me/905394882176" target="_blank" rel="noopener" class="dugme wa">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.48-1.77-1.66-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.48-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.06 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.86 9.86 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2z"/></svg>
+          Randevu Al
         </a>
-        <a href="tel:+905394882176" class="btn btn-ghost btn-lg">
-          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-          0539 488 21 76
+        <a href="tel:+905394882176" class="dugme cam" data-tel-metin="0539 488 21 76">
+          <span data-tel-yazi>0539 488 21 76</span>
         </a>
       </div>
     </div>
-
-    <div class="hero-media">
-      <div class="hero-blob" aria-hidden="true"></div>
-      <img src="img/hero-pilates-studyo.webp" width="1050" height="1400"
-           alt="Klinik pilates stüdyosunda reformer ve cadillac aleti" fetchpriority="high">
-    </div>
   </div>
+
+  <div class="kaydir-ipucu" aria-hidden="true"><span>Kaydır</span><i></i></div>
 </section>
 
-<!-- ================= ÖZELLİK ŞERİDİ ================= -->
-<section class="strip">
-  <div class="wrap strip-grid">
-    <div class="strip-item">
-      <span class="strip-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
-      <div><h3>Birebir Seans</h3><p>Her seans fizyoterapist eşliğinde, kişiye özel ilerler.</p></div>
-    </div>
-    <div class="strip-item">
-      <span class="strip-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span>
-      <div><h3>Detaylı Değerlendirme</h3><p>Program, ilk seansta yapılan analiz sonrasında planlanır.</p></div>
-    </div>
-    <div class="strip-item">
-      <span class="strip-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></span>
-      <div><h3>Tam Donanımlı Stüdyo</h3><p>Reformer, cadillac, combo chair ve fizik tedavi üniteleri.</p></div>
-    </div>
-    <div class="strip-item">
-      <span class="strip-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span>
-      <div><h3>Randevulu Çalışma</h3><p>Bekleme yok; seansınız size ayrılmış saatte başlar.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= HAKKINDA ================= -->
-<section class="section" id="hakkinda">
-  <div class="wrap two-col">
-    <div class="col-media reveal">
-      <!-- TODO: Hasan Hüseyin Bey'in portre fotoğrafı gelince bu görseli değiştir -->
-      <img src="img/tedavi-odasi.webp" width="1050" height="1400"
-           alt="Kliniğin fizik tedavi odası" loading="lazy">
-    </div>
-    <div class="col-text reveal">
-      <p class="eyebrow">Hakkında</p>
-      <h2>Fzt. Hasan Hüseyin Ördek</h2>
-      <p>
-        Fizik tedavi ve rehabilitasyon alanında çalışan bir fizyoterapistim. Antakya'daki
-        kliniğimde bel ve boyun fıtığı, duruş bozuklukları, ortopedik ve nörolojik
-        rahatsızlıklar ile klinik pilates uygulamaları üzerine hizmet veriyorum.
-      </p>
-      <p>
-        <!-- TODO: Gerçek özgeçmiş bilgileri ile değiştirilecek -->
-        Yaklaşımım şu: her ağrının hikâyesi farklıdır. Aynı teşhisi taşıyan iki kişi aynı
-        programa ihtiyaç duymaz. Bu yüzden ilk seans değerlendirmeye ayrılır — şikâyetin
-        nasıl başladığı, günlük hayatta neyi zorlaştırdığı, duruş ve hareket analizi
-        konuşulur. Program bu analiz üzerine kurulur ve süreç boyunca güncellenir.
-      </p>
-      <ul class="check-list">
-        <li>Manuel terapi uygulamaları</li>
-        <li>Klinik pilates ile egzersiz programları</li>
-        <li>Postür (duruş) analizi ve düzeltme</li>
-        <li>Ameliyat sonrası rehabilitasyon</li>
-      </ul>
-      <a href="iletisim.html" class="btn btn-primary">Randevu Oluştur</a>
-    </div>
-  </div>
-</section>
-
-<!-- ================= HİZMETLER ================= -->
-<section class="section section-tint" id="hizmetler">
+<!-- ===================== MANİFESTO ===================== -->
+<section class="manifesto">
   <div class="wrap">
-    <div class="section-head reveal">
-      <p class="eyebrow">Hizmetler</p>
-      <h2>Hangi durumlarda destek oluyoruz?</h2>
-      <p class="section-sub">
-        Aşağıdaki başlıklarda değerlendirme yapıp kişiye özel program planlıyoruz.
-        Şikâyetiniz listede yoksa telefonla sorabilirsiniz.
-      </p>
+    <p data-manifesto>Ağrı çoğu zaman tek bir yerden gelmez. Duruşunuz, hareket alışkanlığınız ve günlük hayatınız birlikte değerlendirilmeden kalıcı sonuç alınmaz.</p>
+    <p class="imza bel">— Fzt. Hasan Hüseyin Ördek</p>
+  </div>
+</section>
+
+<!-- ===================== HAKKINDA ===================== -->
+<section class="bolum kagit" id="hakkinda">
+  <div class="wrap hakkinda-izgara">
+    <div class="hakkinda-gorsel bel">
+      <!-- TODO: Hasan Hüseyin Bey'in portre fotoğrafı gelince bu görseli değiştir -->
+      <div class="cerceve paralaks" data-paralaks="8">
+        <img src="img/tedavi.webp" width="1200" height="1600"
+             alt="Kliniğin fizik tedavi odası" loading="lazy">
+      </div>
     </div>
 
-    <div class="cards">
-      <article class="card reveal">
-        <span class="card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h4l2-6 4 12 2-6h4"/></svg></span>
+    <div>
+      <span class="etiket bel">Hakkında</span>
+      <h2 class="buyuk bel">Her ağrının kendi hikâyesi var.</h2>
+      <p class="giris bel bel-gec">
+        Fizik tedavi ve rehabilitasyon alanında çalışan bir fizyoterapistim.
+        Antakya'daki kliniğimde bel ve boyun fıtığı, duruş bozuklukları, ortopedik ve
+        nörolojik rahatsızlıklar ile klinik pilates uygulamaları üzerine hizmet veriyorum.
+      </p>
+      <!-- TODO: Gerçek özgeçmiş bilgileri ile değiştirilecek -->
+      <p class="giris bel bel-gec2">
+        Aynı teşhisi taşıyan iki kişi aynı programa ihtiyaç duymaz. Bu yüzden ilk seans
+        değerlendirmeye ayrılır: şikâyetin nasıl başladığı, günlük hayatta neyi
+        zorlaştırdığı, duruş ve hareket analizi konuşulur. Program bunun üzerine kurulur
+        ve süreç boyunca güncellenir.
+      </p>
+
+      <div class="olcut-sirasi bel bel-gec">
+        <div class="olcut"><b>01</b><span>Değerlendirme — şikâyet, duruş ve hareket analizi</span></div>
+        <div class="olcut"><b>02</b><span>Kişiye özel program — manuel terapi, egzersiz, fizik tedavi</span></div>
+        <div class="olcut"><b>03</b><span>Takip — düzenli ölçüm ve programın güncellenmesi</span></div>
+      </div>
+
+      <p class="bel bel-gec2" style="margin-top:32px">
+        <a href="iletisim.html" class="metin-link">
+          Randevu ve konum bilgisi
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== HİZMETLER ===================== -->
+<section class="bolum" id="hizmetler">
+  <div class="wrap">
+    <div class="ray-bas bel">
+      <div class="bolum-bas genis" style="margin:0">
+        <span class="etiket">Hizmetler</span>
+        <h2 class="buyuk" style="margin:0">Hangi durumlarda<br>destek oluyoruz?</h2>
+      </div>
+      <div class="ray-oklar">
+        <button class="ok" data-ray-geri aria-label="Önceki hizmetler">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+        </button>
+        <button class="ok" data-ray-ileri aria-label="Sonraki hizmetler">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="ray bel bel-gec" data-ray tabindex="0" role="group" aria-label="Hizmet listesi, yatay kaydırılabilir">
+      <article class="hizmet">
+        <span class="hizmet-no">01</span>
         <h3>Klinik Pilates</h3>
         <p>Reformer ve cadillac gibi yaylı aletler üzerinde, fizyoterapist gözetiminde uygulanan egzersiz yöntemi. Omurga çevresindeki derin kasları çalıştırmayı, gövde kontrolünü ve duruşu geliştirmeyi hedefler.</p>
       </article>
-
-      <article class="card reveal">
-        <span class="card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.5"/><path d="M12 8v4M9 12h6M10 12l-1 4M14 12l1 4"/></svg></span>
+      <article class="hizmet">
+        <span class="hizmet-no">02</span>
         <h3>Boyun Fıtığı</h3>
         <p>Boyun ve kola yayılan ağrı, uyuşma, baş ağrısı gibi şikâyetlerde; manuel terapi, egzersiz ve fizik tedavi uygulamalarını içeren program. Masa başı çalışanlar için ergonomi önerileri de sürece dahil edilir.</p>
       </article>
-
-      <article class="card reveal">
-        <span class="card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v9"/><circle cx="12" cy="13.5" r="2"/><path d="M9 21l3-5.5 3 5.5"/><path d="M8 7h8"/></svg></span>
+      <article class="hizmet">
+        <span class="hizmet-no">03</span>
         <h3>Bel Fıtığı</h3>
         <p>Bele ve bacağa yayılan ağrı, tutulma ve hareket kısıtlılığında; gövde stabilizasyon egzersizleri, manuel terapi teknikleri ve ağrı yönetimi uygulamaları bir arada yürütülür.</p>
       </article>
-
-      <article class="card reveal">
-        <span class="card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c-3 3 3 6 0 9s3 6 0 9"/></svg></span>
+      <article class="hizmet">
+        <span class="hizmet-no">04</span>
         <h3>Skolyoz</h3>
         <p>Omurganın yana eğriliğinde; üç boyutlu skolyoz egzersizleri, solunum çalışmaları ve duruş eğitimi. Süreç, düzenli aralıklarla tekrarlanan değerlendirmelerle takip edilir.</p>
       </article>
-
-      <article class="card reveal">
-        <span class="card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4c5 1 8 4 8 8s-3 7-8 8"/><path d="M8 4v16"/></svg></span>
+      <article class="hizmet">
+        <span class="hizmet-no">05</span>
         <h3>Kifoz</h3>
         <p>Sırtın öne doğru kamburlaşmasında; sırt ve omuz çevresindeki kas dengesini geliştirmeye yönelik egzersiz programı, germe çalışmaları ve duruş eğitimi.</p>
       </article>
-
-      <article class="card reveal">
-        <span class="card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 11V6a2 2 0 0 0-4 0v5"/><path d="M14 10V4a2 2 0 0 0-4 0v7"/><path d="M10 10.5V6a2 2 0 0 0-4 0v9"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2a8 8 0 0 1-8-8v-1a2 2 0 1 1 4 0"/></svg></span>
+      <article class="hizmet">
+        <span class="hizmet-no">06</span>
         <h3>Manuel Terapi</h3>
         <p>Eklem ve yumuşak dokuya elle uygulanan mobilizasyon ve germe teknikleri. Hareket kısıtlılığı, kas gerginliği ve eklem ağrılarında egzersiz programıyla birlikte kullanılır.</p>
       </article>
-
-      <article class="card reveal">
-        <span class="card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a4 4 0 0 0-4 4v1a3 3 0 0 0-1 5.8V16a4 4 0 0 0 4 4h1"/><path d="M12 3a4 4 0 0 1 4 4v1a3 3 0 0 1 1 5.8V16a4 4 0 0 1-4 4h-1"/><path d="M12 3v17"/></svg></span>
+      <article class="hizmet">
+        <span class="hizmet-no">07</span>
         <h3>Nörolojik Rehabilitasyon</h3>
         <p>İnme (felç), MS, Parkinson ve benzeri nörolojik durumlarda; denge, yürüyüş, koordinasyon ve günlük yaşam aktivitelerine yönelik rehabilitasyon programı.</p>
       </article>
-
-      <article class="card reveal">
-        <span class="card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3v6a5 5 0 0 0 10 0V3"/><path d="M5 3h4M15 3h4"/><path d="M12 14v3a4 4 0 0 0 8 0v-2"/><circle cx="20" cy="13" r="2"/></svg></span>
+      <article class="hizmet">
+        <span class="hizmet-no">08</span>
         <h3>Ortopedik Rehabilitasyon</h3>
         <p>Ameliyat sonrası dönem, kırık, menisküs ve bağ yaralanmaları, omuz sıkışması ve spor sakatlıklarında; kas gücünü, eklem hareketini ve fonksiyonu geri kazandırmaya yönelik program.</p>
       </article>
     </div>
+  </div>
 
-    <p class="disclaimer">
+  <div class="wrap" style="margin-top:34px">
+    <p class="giris bel" style="font-size:.88rem; max-width:64ch">
       Bu sayfadaki bilgiler tanıtım amaçlıdır ve hekim muayenesinin yerine geçmez.
       Uygulanacak program, klinikte yapılan değerlendirme sonrasında belirlenir.
     </p>
   </div>
 </section>
 
-<!-- ================= KLİNİK PİLATES ================= -->
-<section class="section pilates" id="pilates">
-  <div class="wrap two-col reverse">
-    <div class="col-media reveal">
-      <img src="img/neon-pilates-time.webp" width="1050" height="1400"
-           alt="Stüdyoda mavi neon 'It's Pilates Time' tabelası" loading="lazy">
-    </div>
-    <div class="col-text reveal">
-      <p class="eyebrow">Öne çıkan</p>
-      <h2>Klinik Pilates</h2>
-      <p>
-        Klinik pilates, salon pilatesinden ayrılır: hareketler bir fizyoterapist tarafından,
-        kişinin değerlendirmesine göre seçilir ve seans boyunca birebir takip edilir.
-        Yaylı aletler direnci ayarlanabildiği için program herkesin seviyesine uyarlanabilir.
-      </p>
-      <ul class="check-list">
-        <li>Bel ve boyun ağrılarında gövde stabilizasyonu</li>
-        <li>Duruş bozukluklarında postür çalışması</li>
-        <li>Ameliyat sonrası kontrollü güçlendirme</li>
-        <li>Hareketsiz çalışan kişiler için genel kondisyon</li>
-      </ul>
-      <p class="note">
-        Stüdyoda iki reformer + cadillac (tower), combo chair, İsveç merdiveni ve
-        yardımcı ekipmanlar bulunuyor.
-      </p>
-      <a href="https://wa.me/905394882176" target="_blank" rel="noopener" class="btn btn-primary">Klinik Pilates İçin Yaz</a>
-    </div>
-  </div>
-</section>
-
-<!-- ================= GALERİ ================= -->
-<section class="section section-tint" id="klinik">
+<!-- ===================== KLİNİK PİLATES ===================== -->
+<section class="bolum gece" id="pilates" data-bar="ters" style="padding-bottom:0">
   <div class="wrap">
-    <div class="section-head reveal">
-      <p class="eyebrow">Kliniğimiz</p>
-      <h2>Çalıştığımız alan</h2>
-      <p class="section-sub">Fotoğrafa tıklayarak büyütebilirsiniz.</p>
+    <div class="bolum-bas genis bel">
+      <span class="etiket ters">Öne çıkan</span>
+      <h2 class="buyuk">Klinik pilates,<br>salon pilatesi değildir.</h2>
+    </div>
+  </div>
+
+  <div class="genis-gorsel" data-paralaks="10">
+    <img src="img/studyo.webp" width="1200" height="1600"
+         alt="Stüdyoda yan yana duran iki reformer ve cadillac üniteleri" loading="lazy">
+    <div class="uzeri wrap">
+      <p class="giris ters bel" style="max-width:42ch; margin:0">
+        Stüdyoda iki reformer + cadillac, combo chair, İsveç merdiveni ve yardımcı ekipmanlar bulunuyor.
+      </p>
+    </div>
+  </div>
+
+  <div class="wrap ikili" style="padding-bottom:clamp(88px,13vw,168px)">
+    <div>
+      <h3 class="orta bel">Hareketler size göre seçilir.</h3>
+      <p class="giris ters bel bel-gec">
+        Klinik pilateste egzersizler, fizyoterapistin yaptığı değerlendirmeye göre belirlenir
+        ve seans boyunca birebir takip edilir. Yaylı aletlerde direnç ayarlanabildiği için
+        program herkesin seviyesine uyarlanabilir — daha önce hiç spor yapmamış biri de,
+        ameliyat sonrası dönemdeki biri de aynı stüdyoda çalışabilir.
+      </p>
+      <div class="dugmeler bel bel-gec2" style="margin-top:28px">
+        <a href="https://wa.me/905394882176" target="_blank" rel="noopener" class="dugme">Klinik pilates için yaz</a>
+      </div>
     </div>
 
-    <div class="gallery" id="gallery">
-      <button class="g-item" data-full="img/pilates-genel.webp" data-caption="Klinik pilates stüdyosu">
-        <img src="img/pilates-genel-sm.webp" width="570" height="760" alt="Stüdyoda iki reformer ve cadillac" loading="lazy"></button>
-      <button class="g-item" data-full="img/galeri-cadillac.webp" data-caption="Cadillac (tower) ünitesi">
-        <img src="img/galeri-cadillac-sm.webp" width="570" height="760" alt="Cadillac aletinin yakın görünümü" loading="lazy"></button>
-      <button class="g-item" data-full="img/tedavi-odasi.webp" data-caption="Fizik tedavi odası">
-        <img src="img/tedavi-odasi-sm.webp" width="570" height="760" alt="Fizik tedavi odası genel görünüm" loading="lazy"></button>
-      <button class="g-item" data-full="img/galeri-tedavi-afis.webp" data-caption="Tedavi masası">
-        <img src="img/galeri-tedavi-afis-sm.webp" width="570" height="760" alt="Tedavi masası ve duvarda bilgilendirme afişi" loading="lazy"></button>
-      <button class="g-item" data-full="img/ekipman.webp" data-caption="Combo chair ve İsveç merdiveni">
-        <img src="img/ekipman-sm.webp" width="570" height="760" alt="Bosu topları, lavabo ve combo chair" loading="lazy"></button>
-      <button class="g-item" data-full="img/galeri-agirliklar.webp" data-caption="Yardımcı ekipmanlar">
-        <img src="img/galeri-agirliklar-sm.webp" width="570" height="760" alt="Dambıllar, sağlık topları ve pilates malzemeleri" loading="lazy"></button>
-      <button class="g-item" data-full="img/neon-pilates-time.webp" data-caption="Stüdyo girişi">
-        <img src="img/neon-pilates-time-sm.webp" width="570" height="760" alt="Mavi neon tabela ve stüdyo girişi" loading="lazy"></button>
-      <button class="g-item" data-full="img/galeri-pilates-toplari.webp" data-caption="Pilates topları">
-        <img src="img/galeri-pilates-toplari-sm.webp" width="570" height="760" alt="Duvara asılı pilates topları" loading="lazy"></button>
-      <button class="g-item" data-full="img/galeri-koridor.webp" data-caption="Klinik koridoru">
-        <img src="img/galeri-koridor-sm.webp" width="570" height="760" alt="Kliniğin kemerli koridoru" loading="lazy"></button>
-      <button class="g-item" data-full="img/galeri-koridor-toplar.webp" data-caption="Egzersiz alanı geçişi">
-        <img src="img/galeri-koridor-toplar-sm.webp" width="570" height="760" alt="Koridorda duvara asılı egzersiz topları" loading="lazy"></button>
-      <button class="g-item" data-full="img/galeri-soyunma-kabini.webp" data-caption="Soyunma kabini">
-        <img src="img/galeri-soyunma-kabini-sm.webp" width="570" height="760" alt="Aynalı soyunma kabini" loading="lazy"></button>
-      <button class="g-item" data-full="img/tedavi-masasi.webp" data-caption="Tedavi ünitesi">
-        <img src="img/tedavi-masasi-sm.webp" width="570" height="760" alt="Tedavi masası ve infrared lamba" loading="lazy"></button>
-      <button class="g-item" data-full="img/bekleme-alani.webp" data-caption="Bekleme alanı">
-        <img src="img/bekleme-alani-sm.webp" width="760" height="570" alt="Kliniğin pencereli bekleme alanı" loading="lazy"></button>
+    <ul class="liste-cizgi bel bel-gec">
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Bel ve boyun ağrılarında gövde stabilizasyonu</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Duruş bozukluklarında postür çalışması</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Ameliyat sonrası kontrollü güçlendirme</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Masa başı çalışanlar için genel kondisyon</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===================== KLİNİĞİMİZ ===================== -->
+<section class="bolum" id="klinik">
+  <div class="wrap">
+    <div class="ray-bas bel">
+      <div class="bolum-bas genis" style="margin:0">
+        <span class="etiket">Kliniğimiz</span>
+        <h2 class="buyuk" style="margin:0">Çalıştığımız alan</h2>
+      </div>
+      <div class="ray-oklar">
+        <button class="ok" data-ray-geri aria-label="Önceki fotoğraflar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+        </button>
+        <button class="ok" data-ray-ileri aria-label="Sonraki fotoğraflar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="ray galeri-ray bel bel-gec" data-ray tabindex="0" role="group" aria-label="Klinik fotoğrafları, yatay kaydırılabilir">
+      <figure class="kare" role="button" tabindex="0" data-tam="img/studyo.webp" data-yazi="Klinik pilates stüdyosu">
+        <img src="img/pilates-genel-sm.webp" width="570" height="760" alt="Stüdyoda iki reformer ve cadillac" loading="lazy"><figcaption>Klinik pilates stüdyosu</figcaption>
+      </figure>
+      <figure class="kare" role="button" tabindex="0" data-tam="img/galeri-cadillac.webp" data-yazi="Cadillac ünitesi">
+        <img src="img/galeri-cadillac-sm.webp" width="570" height="760" alt="Cadillac aletinin yakın görünümü" loading="lazy"><figcaption>Cadillac ünitesi</figcaption>
+      </figure>
+      <figure class="kare" role="button" tabindex="0" data-tam="img/tedavi.webp" data-yazi="Fizik tedavi odası">
+        <img src="img/tedavi-odasi-sm.webp" width="570" height="760" alt="Fizik tedavi odası genel görünüm" loading="lazy"><figcaption>Fizik tedavi odası</figcaption>
+      </figure>
+      <figure class="kare" role="button" tabindex="0" data-tam="img/masa.webp" data-yazi="Tedavi ünitesi">
+        <img src="img/tedavi-masasi-sm.webp" width="570" height="760" alt="Tedavi masası ve infrared lamba" loading="lazy"><figcaption>Tedavi ünitesi</figcaption>
+      </figure>
+      <figure class="kare" role="button" tabindex="0" data-tam="img/ekipman2.webp" data-yazi="Combo chair ve İsveç merdiveni">
+        <img src="img/ekipman-sm.webp" width="570" height="760" alt="Bosu topları, lavabo ve combo chair" loading="lazy"><figcaption>Combo chair ve İsveç merdiveni</figcaption>
+      </figure>
+      <figure class="kare" role="button" tabindex="0" data-tam="img/neon.webp" data-yazi="Stüdyo girişi">
+        <img src="img/neon-pilates-time-sm.webp" width="570" height="760" alt="Mavi neon tabela ve stüdyo girişi" loading="lazy"><figcaption>Stüdyo girişi</figcaption>
+      </figure>
+      <figure class="kare" role="button" tabindex="0" data-tam="img/galeri-agirliklar.webp" data-yazi="Yardımcı ekipmanlar">
+        <img src="img/galeri-agirliklar-sm.webp" width="570" height="760" alt="Dambıllar, sağlık topları ve pilates malzemeleri" loading="lazy"><figcaption>Yardımcı ekipmanlar</figcaption>
+      </figure>
+      <figure class="kare" role="button" tabindex="0" data-tam="img/resepsiyon.webp" data-yazi="Bekleme alanı">
+        <img src="img/bekleme-alani-sm.webp" width="760" height="570" alt="Kliniğin pencereli bekleme alanı" loading="lazy"><figcaption>Bekleme alanı</figcaption>
+      </figure>
+      <figure class="kare" role="button" tabindex="0" data-tam="img/galeri-koridor.webp" data-yazi="Klinik koridoru">
+        <img src="img/galeri-koridor-sm.webp" width="570" height="760" alt="Kliniğin kemerli koridoru" loading="lazy"><figcaption>Klinik koridoru</figcaption>
+      </figure>
+      <figure class="kare" role="button" tabindex="0" data-tam="img/galeri-pilates-toplari.webp" data-yazi="Pilates topları">
+        <img src="img/galeri-pilates-toplari-sm.webp" width="570" height="760" alt="Duvara asılı pilates topları" loading="lazy"><figcaption>Pilates topları</figcaption>
+      </figure>
+      <figure class="kare" role="button" tabindex="0" data-tam="img/galeri-soyunma-kabini.webp" data-yazi="Soyunma kabini">
+        <img src="img/galeri-soyunma-kabini-sm.webp" width="570" height="760" alt="Aynalı soyunma kabini" loading="lazy"><figcaption>Soyunma kabini</figcaption>
+      </figure>
     </div>
   </div>
 </section>
 
-<!-- ================= KAPANIŞ ÇAĞRISI ================= -->
-<section class="section section-dark cta-band">
-  <div class="wrap narrow cta-inner reveal">
-    <p class="eyebrow light">Randevu</p>
-    <h2>Şikâyetinizi konuşalım</h2>
-    <p class="lead-dark">
+<!-- ===================== KAPANIŞ ===================== -->
+<section class="bolum gece kapanis" data-bar="ters">
+  <div class="wrap dar">
+    <span class="etiket ters bel">Randevu</span>
+    <h2 class="buyuk bel">Şikâyetinizi konuşalım.</h2>
+    <p class="giris ters bel bel-gec">
       Ağrınızı kısaca anlatın, size uygun gün ve saati birlikte belirleyelim.
-      Aklınıza takılanlar için sık sorulan sorulara da göz atabilirsiniz.
+      Klinik randevu ile çalışır.
     </p>
-    <div class="hero-actions cta-actions">
-      <a href="https://wa.me/905394882176" target="_blank" rel="noopener" class="btn btn-whatsapp btn-lg">WhatsApp'tan Yaz</a>
-      <a href="iletisim.html" class="btn btn-outline-light btn-lg">İletişim ve Konum</a>
-      <a href="sss.html" class="btn btn-outline-light btn-lg">Sık Sorulan Sorular</a>
+    <div class="dugmeler bel bel-gec2" style="margin-top:34px">
+      <a href="https://wa.me/905394882176" target="_blank" rel="noopener" class="dugme wa">WhatsApp'tan yaz</a>
+      <a href="iletisim.html" class="dugme cam">İletişim ve konum</a>
+      <a href="sss.html" class="dugme cam">Sık sorulan sorular</a>
     </div>
   </div>
 </section>
 
 </main>
 
-<!-- ================= FOOTER ================= -->
-<footer class="site-footer">
-  <div class="wrap footer-grid">
+<!-- ===================== ALT BİLGİ ===================== -->
+<footer class="alt" data-bar="ters">
+  <div class="wrap alt-izgara">
     <div>
-      <p class="footer-brand">Fzt. Hasan Hüseyin Ördek</p>
-      <p class="footer-sub">Fizik Tedavi ve Rehabilitasyon · Klinik Pilates</p>
+      <p class="alt-marka">Fzt. Hasan Hüseyin Ördek</p>
+      <p style="margin:0">Fizik Tedavi ve Rehabilitasyon · Klinik Pilates</p>
     </div>
-    <nav class="footer-nav" aria-label="Alt menü">
-      <a href="#hakkinda">Hakkında</a>
-      <a href="#hizmetler">Hizmetler</a>
-      <a href="#pilates">Klinik Pilates</a>
-      <a href="#klinik">Kliniğimiz</a>
-      <a href="sss.html">S.S.S.</a>
-      <a href="iletisim.html">İletişim</a>
-    </nav>
-    <div class="footer-contact">
-      <a href="tel:+905394882176">0539 488 21 76</a>
-      <span>Subaşı Mah. Samandağ Cad. No: 226, Antakya</span>
+    <div>
+      <h4>Sayfalar</h4>
+      <nav class="alt-liste" aria-label="Alt menü">
+        <a href="#hakkinda">Hakkında</a>
+        <a href="#hizmetler">Hizmetler</a>
+        <a href="#pilates">Klinik Pilates</a>
+        <a href="#klinik">Kliniğimiz</a>
+        <a href="sss.html">S.S.S.</a>
+        <a href="iletisim.html">İletişim</a>
+      </nav>
+    </div>
+    <div>
+      <h4>İletişim</h4>
+      <div class="alt-liste">
+        <a href="tel:+905394882176">0539 488 21 76</a>
+        <span>Subaşı Mah. Samandağ Cad. No: 226<br>Antakya / Hatay</span>
+      </div>
     </div>
   </div>
-  <div class="wrap footer-bottom">
-    <span>&copy; <span id="yil">2026</span> Fzt. Hasan Hüseyin Ördek. Tüm hakları saklıdır.</span>
+  <div class="wrap alt-son">
+    <span>&copy; <span data-yil>2026</span> Fzt. Hasan Hüseyin Ördek. Tüm hakları saklıdır.</span>
     <span>Sitedeki bilgiler tanıtım amaçlıdır, tıbbi tavsiye yerine geçmez.</span>
   </div>
 </footer>
 
-<!-- ================= MOBİL ALT BAR ================= -->
-<div class="mobile-bar">
+<!-- ===================== MOBİL ALT ÇUBUK ===================== -->
+<div class="mobil-cubuk">
   <a href="tel:+905394882176">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
     Ara
@@ -348,18 +393,23 @@
   </a>
 </div>
 
-<!-- ================= LIGHTBOX ================= -->
-<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Fotoğraf görüntüleyici" hidden>
-  <button class="lb-close" id="lbClose" aria-label="Kapat">&times;</button>
-  <button class="lb-nav lb-prev" id="lbPrev" aria-label="Önceki fotoğraf">&#8249;</button>
-  <figure class="lb-figure">
-    <img id="lbImg" alt="">
-    <figcaption id="lbCap"></figcaption>
+<!-- ===================== BÜYÜTEÇ ===================== -->
+<div class="buyutec" role="dialog" aria-modal="true" aria-label="Fotoğraf görüntüleyici">
+  <button class="bt-kapat" aria-label="Kapat">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+  </button>
+  <button class="bt-ok geri" aria-label="Önceki fotoğraf">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+  </button>
+  <figure>
+    <img alt="">
+    <figcaption></figcaption>
   </figure>
-  <button class="lb-nav lb-next" id="lbNext" aria-label="Sonraki fotoğraf">&#8250;</button>
+  <button class="bt-ok ileri" aria-label="Sonraki fotoğraf">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+  </button>
 </div>
 
-<!-- Google'ın işletmeyi tanıması için yapısal veri -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",

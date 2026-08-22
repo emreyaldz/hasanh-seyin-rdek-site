@@ -1,204 +1,375 @@
-/* =======================================================
-   Fzt. Hasan Hüseyin Ördek — site etkileşimleri
-   Üç sayfada da aynı dosya kullanılır (index / sss / iletisim).
-   Bir sayfada olmayan bileşenler sessizce atlanır.
-   ======================================================= */
+/* ===========================================================
+   Fzt. Hasan Hüseyin Ördek — etkileşim ve hareket
+   Üç sayfada da aynı dosya çalışır; olmayan bileşenler atlanır.
+   Kütüphane yok; tüm hareket transform üzerinden, tek rAF döngüsünde.
+   =========================================================== */
 (function () {
   'use strict';
 
-  /* ---------- Mobil menü ---------- */
-  var nav = document.getElementById('nav');
-  var toggle = document.getElementById('navToggle');
+  var azHareket = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var secH = function (s) { return document.querySelector(s); };
+  var secT = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
 
-  if (nav && toggle) {
-    var menuKapat = function () {
-      nav.classList.remove('acik');
-      toggle.setAttribute('aria-expanded', 'false');
-      toggle.setAttribute('aria-label', 'Menüyü aç');
-    };
+  /* -----------------------------------------------------------
+     1) Üst bar — kaydırma yönüne göre gizlen, koyu bölümde beyaz
+     ----------------------------------------------------------- */
+  var bar = secH('.bar');
+  var tersBolgeler = secT('[data-bar="ters"]');
+  var sonY = 0;
 
-    toggle.addEventListener('click', function () {
-      var acik = nav.classList.toggle('acik');
-      toggle.setAttribute('aria-expanded', String(acik));
-      toggle.setAttribute('aria-label', acik ? 'Menüyü kapat' : 'Menüyü aç');
+  function barGuncelle(y) {
+    if (!bar) return;
+
+    bar.classList.toggle('dolu', y > 40);
+
+    // Aşağı kaydırırken gizle, yukarı kaydırırken göster
+    if (y > 260 && y > sonY + 4) bar.classList.add('gizli');
+    else if (y < sonY - 4 || y < 120) bar.classList.remove('gizli');
+    sonY = y;
+
+    // Barın hizasında koyu bir bölüm var mı?
+    var h = bar.offsetHeight / 2;
+    var ters = tersBolgeler.some(function (el) {
+      var k = el.getBoundingClientRect();
+      return k.top <= h && k.bottom >= h;
     });
-
-    nav.addEventListener('click', function (e) {
-      if (e.target.tagName === 'A') menuKapat();
-    });
-
-    document.addEventListener('click', function (e) {
-      if (!nav.contains(e.target) && !toggle.contains(e.target)) menuKapat();
-    });
+    bar.classList.toggle('ters', ters && !bar.classList.contains('dolu'));
   }
 
-  /* ---------- Kaydırınca üst bara çizgi + aktif bölüm ---------- */
-  var header = document.getElementById('header');
-  var bolumler = Array.prototype.slice.call(document.querySelectorAll('main section[id]'));
-  // Sadece ayni sayfa icindeki cipa baglantilari izlenir (alt sayfa linkleri haric).
-  var navLinkler = nav
-    ? Array.prototype.slice.call(nav.querySelectorAll('a[href^="#"]'))
-    : [];
+  /* -----------------------------------------------------------
+     2) Parallax — kabından taşan görseller kaydırmayla kayar
+     ----------------------------------------------------------- */
+  var paralakslar = azHareket ? [] : secT('[data-paralaks]');
 
-  function scrollDurumu() {
-    if (header) header.classList.toggle('scrolled', window.scrollY > 10);
-    if (!navLinkler.length || !bolumler.length) return;
-
-    var y = window.scrollY + 140;
-    var aktif = null;
-    for (var i = 0; i < bolumler.length; i++) {
-      if (bolumler[i].offsetTop <= y) aktif = bolumler[i].id;
+  function paralaksGuncelle() {
+    var vh = window.innerHeight;
+    for (var i = 0; i < paralakslar.length; i++) {
+      var el = paralakslar[i];
+      var k = el.getBoundingClientRect();
+      if (k.bottom < -200 || k.top > vh + 200) continue;
+      // -1 .. 1 arası ilerleme (0 = tam ortada)
+      var ilerleme = (k.top + k.height / 2 - vh / 2) / (vh / 2 + k.height / 2);
+      // data-paralaks = kabın yüksekliğinin yüzdesi. Piksel yerine yüzde kullanmak şart:
+      // görselin taşma payı da yüksekliğe oranlı, sabit piksel dar ekranlarda boşluk açardı.
+      var oran = (parseFloat(el.getAttribute('data-paralaks')) || 8) / 100;
+      el.style.setProperty('--px', (ilerleme * k.height * oran).toFixed(2));
     }
-    navLinkler.forEach(function (a) {
-      a.classList.toggle('aktif', a.getAttribute('href') === '#' + aktif);
-    });
   }
 
-  var tik = false;
-  window.addEventListener('scroll', function () {
-    if (tik) return;
-    tik = true;
-    window.requestAnimationFrame(function () { scrollDurumu(); tik = false; });
-  }, { passive: true });
-  scrollDurumu();
+  /* -----------------------------------------------------------
+     3) Manifesto — kaydırdıkça kelimeler koyulaşır
+     ----------------------------------------------------------- */
+  var manifesto = secH('[data-manifesto]');
+  var kelimeler = [];
 
-  /* ---------- Scroll ile beliren bölümler ---------- */
-  var hedefler = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window) {
-    var gozlemci = new IntersectionObserver(function (girisler) {
-      girisler.forEach(function (giris) {
-        if (giris.isIntersecting) {
-          giris.target.classList.add('gorunur');
-          gozlemci.unobserve(giris.target);
+  if (manifesto) {
+    // Metni kelimelere böl (boşlukları koru)
+    var metin = manifesto.textContent.trim();
+    manifesto.textContent = '';
+    metin.split(/\s+/).forEach(function (k, i, dizi) {
+      var s = document.createElement('span');
+      s.className = 'kelime';
+      s.textContent = k + (i < dizi.length - 1 ? ' ' : '');
+      manifesto.appendChild(s);
+      kelimeler.push(s);
+    });
+    if (azHareket) kelimeler.forEach(function (s) { s.classList.add('yanik'); });
+  }
+
+  function manifestoGuncelle() {
+    if (!manifesto || azHareket || !kelimeler.length) return;
+    var k = manifesto.getBoundingClientRect();
+    var vh = window.innerHeight;
+    // Blok ekranın alt %85'inden üst %30'una gelirken 0 -> 1
+    var ilerleme = (vh * 0.85 - k.top) / (vh * 0.55 + k.height * 0.6);
+    ilerleme = Math.max(0, Math.min(1, ilerleme));
+    var esik = Math.floor(ilerleme * kelimeler.length * 1.12);
+    for (var i = 0; i < kelimeler.length; i++) {
+      kelimeler[i].classList.toggle('yanik', i < esik);
+    }
+  }
+
+  /* -----------------------------------------------------------
+     Tek rAF döngüsü — tüm kaydırma işleri burada
+     ----------------------------------------------------------- */
+  var beklemede = false;
+  function dongu() {
+    var y = window.scrollY || window.pageYOffset;
+    barGuncelle(y);
+    paralaksGuncelle();
+    manifestoGuncelle();
+    beklemede = false;
+  }
+  function kaydirmaOldu() {
+    if (beklemede) return;
+    beklemede = true;
+    window.requestAnimationFrame(dongu);
+  }
+  window.addEventListener('scroll', kaydirmaOldu, { passive: true });
+  window.addEventListener('resize', kaydirmaOldu, { passive: true });
+  dongu();
+
+  /* -----------------------------------------------------------
+     4) Belirme — görünür olunca yukarı doğru yerleşir
+     ----------------------------------------------------------- */
+  var belirenler = secT('.bel');
+  if ('IntersectionObserver' in window && !azHareket) {
+    var gozcu = new IntersectionObserver(function (kayitlar) {
+      kayitlar.forEach(function (kayit) {
+        if (kayit.isIntersecting) {
+          kayit.target.classList.add('gorunur');
+          gozcu.unobserve(kayit.target);
         }
       });
-    }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+    }, { threshold: 0.08, rootMargin: '0px 0px -8% 0px' });
+    belirenler.forEach(function (el) { gozcu.observe(el); });
 
-    hedefler.forEach(function (el, i) {
-      el.style.transitionDelay = (i % 4) * 70 + 'ms';
-      gozlemci.observe(el);
-    });
-
-    // Guvenlik agi: gozlemci herhangi bir sebeple tetiklenmezse
-    // (sekme arka planda acildi, tarayici desteklemedi vb.) icerik gizli kalmasin.
+    // Güvenlik ağı: gözcü tetiklenmezse içerik gizli kalmasın
     setTimeout(function () {
-      hedefler.forEach(function (el) { el.classList.add('gorunur'); });
-    }, 2500);
+      belirenler.forEach(function (el) { el.classList.add('gorunur'); });
+    }, 3000);
   } else {
-    hedefler.forEach(function (el) { el.classList.add('gorunur'); });
+    belirenler.forEach(function (el) { el.classList.add('gorunur'); });
   }
 
-  /* ---------- Galeri lightbox (yalnızca ana sayfada) ---------- */
-  var lightbox = document.getElementById('lightbox');
-  var parcalar = Array.prototype.slice.call(document.querySelectorAll('.g-item'));
+  /* -----------------------------------------------------------
+     5) Menü — tam ekran perde
+     ----------------------------------------------------------- */
+  var menuDugme = secH('.menu-ac');
+  var perde = secH('.menu-perde');
 
-  if (lightbox && parcalar.length) {
-    var lbImg = document.getElementById('lbImg');
-    var lbCap = document.getElementById('lbCap');
-    var lbClose = document.getElementById('lbClose');
-    var sira = 0;
-    var sonOdak = null;
+  if (menuDugme && perde) {
+    var perdeAyar = function (ac) {
+      perde.classList.toggle('acik', ac);
+      menuDugme.setAttribute('aria-expanded', String(ac));
+      menuDugme.setAttribute('aria-label', ac ? 'Menüyü kapat' : 'Menüyü aç');
+      document.body.style.overflow = ac ? 'hidden' : '';
+    };
+    menuDugme.addEventListener('click', function () {
+      perdeAyar(!perde.classList.contains('acik'));
+    });
+    perde.addEventListener('click', function (e) {
+      if (e.target.tagName === 'A') perdeAyar(false);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && perde.classList.contains('acik')) perdeAyar(false);
+    });
+  }
+
+  /* -----------------------------------------------------------
+     6) Yatay raylar — oklar, sürükleme, tekerlek
+     ----------------------------------------------------------- */
+  secT('[data-ray]').forEach(function (ray) {
+    var kap = ray.closest('section') || document;
+    var geri = kap.querySelector('[data-ray-geri]');
+    var ileri = kap.querySelector('[data-ray-ileri]');
+
+    var adim = function () {
+      var ilk = ray.firstElementChild;
+      return ilk ? ilk.getBoundingClientRect().width + 20 : 320;
+    };
+    var oklariGuncelle = function () {
+      if (!geri || !ileri) return;
+      var son = ray.scrollWidth - ray.clientWidth - 2;
+      geri.disabled = ray.scrollLeft <= 2;
+      ileri.disabled = ray.scrollLeft >= son;
+    };
+
+    if (geri) geri.addEventListener('click', function () { ray.scrollBy({ left: -adim(), behavior: 'smooth' }); });
+    if (ileri) ileri.addEventListener('click', function () { ray.scrollBy({ left: adim(), behavior: 'smooth' }); });
+    ray.addEventListener('scroll', oklariGuncelle, { passive: true });
+    window.addEventListener('resize', oklariGuncelle, { passive: true });
+    oklariGuncelle();
+
+    // Fare ile sürükleyerek kaydırma (masaüstü)
+    var suruklaniyor = false, baslangicX = 0, baslangicKaydirma = 0, mesafe = 0;
+    ray.addEventListener('pointerdown', function (e) {
+      if (e.pointerType !== 'mouse') return;
+      suruklaniyor = true; mesafe = 0;
+      baslangicX = e.clientX; baslangicKaydirma = ray.scrollLeft;
+      ray.setPointerCapture(e.pointerId);
+    });
+    ray.addEventListener('pointermove', function (e) {
+      if (!suruklaniyor) return;
+      var fark = e.clientX - baslangicX;
+      if (Math.abs(fark) > 4) ray.classList.add('suruklenirken');
+      mesafe = Math.abs(fark);
+      ray.scrollLeft = baslangicKaydirma - fark;
+    });
+    var birak = function (e) {
+      if (!suruklaniyor) return;
+      suruklaniyor = false;
+      ray.classList.remove('suruklenirken');
+      if (e && e.pointerId != null && ray.hasPointerCapture(e.pointerId)) ray.releasePointerCapture(e.pointerId);
+    };
+    ray.addEventListener('pointerup', birak);
+    ray.addEventListener('pointercancel', birak);
+    ray.addEventListener('click', function (e) {
+      if (mesafe > 6) { e.preventDefault(); e.stopPropagation(); mesafe = 0; }
+    }, true);
+  });
+
+  /* -----------------------------------------------------------
+     7) Galeri büyüteci
+     ----------------------------------------------------------- */
+  var buyutec = secH('.buyutec');
+  var kareler = secT('.kare');
+
+  if (buyutec && kareler.length) {
+    var btGorsel = buyutec.querySelector('img');
+    var btYazi = buyutec.querySelector('figcaption');
+    var btKapat = buyutec.querySelector('.bt-kapat');
+    var sira = 0, oncekiOdak = null;
 
     var goster = function (i) {
-      sira = (i + parcalar.length) % parcalar.length;
-      var el = parcalar[sira];
-      lbImg.src = el.dataset.full;
-      lbImg.alt = el.querySelector('img').alt;
-      lbCap.textContent = el.dataset.caption || '';
+      sira = (i + kareler.length) % kareler.length;
+      var k = kareler[sira];
+      btGorsel.src = k.getAttribute('data-tam');
+      btGorsel.alt = k.querySelector('img').alt;
+      btYazi.textContent = k.getAttribute('data-yazi') || '';
     };
-
     var ac = function (i) {
-      sonOdak = document.activeElement;
+      oncekiOdak = document.activeElement;
       goster(i);
-      lightbox.hidden = false;
+      buyutec.classList.add('acik');
       document.body.style.overflow = 'hidden';
-      lbClose.focus();
+      btKapat.focus();
     };
-
     var kapat = function () {
-      lightbox.hidden = true;
-      lbImg.removeAttribute('src');
+      buyutec.classList.remove('acik');
       document.body.style.overflow = '';
-      if (sonOdak) sonOdak.focus();
+      if (oncekiOdak) oncekiOdak.focus();
+      setTimeout(function () { if (!buyutec.classList.contains('acik')) btGorsel.removeAttribute('src'); }, 420);
     };
 
-    parcalar.forEach(function (el, i) {
-      el.addEventListener('click', function () { ac(i); });
-    });
-
-    lbClose.addEventListener('click', kapat);
-    document.getElementById('lbPrev').addEventListener('click', function () { goster(sira - 1); });
-    document.getElementById('lbNext').addEventListener('click', function () { goster(sira + 1); });
-
-    lightbox.addEventListener('click', function (e) {
-      if (e.target === lightbox) kapat();
-    });
-
+    kareler.forEach(function (k, i) { k.addEventListener('click', function () { ac(i); }); });
+    btKapat.addEventListener('click', kapat);
+    buyutec.querySelector('.bt-ok.geri').addEventListener('click', function () { goster(sira - 1); });
+    buyutec.querySelector('.bt-ok.ileri').addEventListener('click', function () { goster(sira + 1); });
+    buyutec.addEventListener('click', function (e) { if (e.target === buyutec) kapat(); });
     document.addEventListener('keydown', function (e) {
-      if (lightbox.hidden) return;
+      if (!buyutec.classList.contains('acik')) return;
       if (e.key === 'Escape') kapat();
       if (e.key === 'ArrowLeft') goster(sira - 1);
       if (e.key === 'ArrowRight') goster(sira + 1);
     });
 
-    // Telefonda sağa/sola kaydırma
-    var dokunusX = null;
-    lightbox.addEventListener('touchstart', function (e) { dokunusX = e.touches[0].clientX; }, { passive: true });
-    lightbox.addEventListener('touchend', function (e) {
-      if (dokunusX === null) return;
-      var fark = e.changedTouches[0].clientX - dokunusX;
-      if (Math.abs(fark) > 55) goster(fark > 0 ? sira - 1 : sira + 1);
-      dokunusX = null;
+    var dokX = null;
+    buyutec.addEventListener('touchstart', function (e) { dokX = e.touches[0].clientX; }, { passive: true });
+    buyutec.addEventListener('touchend', function (e) {
+      if (dokX === null) return;
+      var f = e.changedTouches[0].clientX - dokX;
+      if (Math.abs(f) > 55) goster(f > 0 ? sira - 1 : sira + 1);
+      dokX = null;
     }, { passive: true });
   }
 
-  /* ---------- Masaüstünde telefon numarası tıklanmasın ----------
-     Dokunmatik olmayan cihazlarda "tel:" bağlantısını karşılayacak bir arama
-     uygulaması genelde yok; tıklayınca hiçbir şey olmuyor ve bu kafa karıştırıyor.
-     Masaüstünde bağlantıyı kaldırıp numarayı düz metin olarak bırakıyoruz,
-     mobilde olduğu gibi tıklanabilir kalıyor. */
+  /* -----------------------------------------------------------
+     8) S.S.S. — yumuşak açılıp kapanma
+     ----------------------------------------------------------- */
+  var acikAnimasyonlar = [];
+
+  secT('.soru').forEach(function (soru) {
+    var ozet = soru.querySelector('summary');
+    var cevap = soru.querySelector('.cevap');
+    if (!ozet || !cevap || azHareket) return;
+
+    var animasyon = null;
+    var kapatmaSaati = null;
+
+    var temizle = function () {
+      if (animasyon) {
+        var i = acikAnimasyonlar.indexOf(animasyon);
+        if (i > -1) acikAnimasyonlar.splice(i, 1);
+        animasyon = null;
+      }
+      if (kapatmaSaati) { clearTimeout(kapatmaSaati); kapatmaSaati = null; }
+    };
+
+    ozet.addEventListener('click', function (e) {
+      e.preventDefault();
+      var acilacak = !soru.open;
+
+      // Sekme arka plandayken tarayıcı animasyonları dondurur; o durumda
+      // animasyonsuz açıp kapatıyoruz, yoksa içerik yarı yolda kilitli kalır.
+      if (document.hidden) {
+        temizle();
+        cevap.style.height = '';
+        soru.open = acilacak;
+        return;
+      }
+
+      if (animasyon) { animasyon.cancel(); temizle(); cevap.style.height = ''; }
+
+      if (acilacak) soru.open = true;
+      var hedef = cevap.scrollHeight;
+      var bas = acilacak ? 0 : hedef;
+      var bit = acilacak ? hedef : 0;
+
+      animasyon = cevap.animate(
+        { height: [bas + 'px', bit + 'px'], opacity: [acilacak ? 0 : 1, acilacak ? 1 : 0] },
+        { duration: 380, easing: 'cubic-bezier(.16,1,.3,1)' }
+      );
+      acikAnimasyonlar.push(animasyon);
+
+      var bitir = function () {
+        cevap.style.height = '';
+        if (!acilacak) soru.open = false;
+        temizle();
+      };
+      animasyon.onfinish = bitir;
+      animasyon.oncancel = temizle;
+      // Güvenlik ağı: onfinish herhangi bir sebeple gelmezse durum yine de doğrulansın
+      kapatmaSaati = setTimeout(bitir, 700);
+    });
+  });
+
+  // Sekmeye geri dönüldüğünde donmuş animasyonları tamamla
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) return;
+    acikAnimasyonlar.slice().forEach(function (a) {
+      try { a.finish(); } catch (e) { /* zaten bitmiş olabilir */ }
+    });
+  });
+
+  /* -----------------------------------------------------------
+     9) Masaüstünde telefon numarası tıklanmasın
+        Dokunmatik olmayan cihazda "tel:" bir işe yaramıyor.
+     ----------------------------------------------------------- */
   var dokunmatikMQ = window.matchMedia('(hover: none), (pointer: coarse)');
 
   function telDurumu() {
     var dokunmatik = dokunmatikMQ.matches;
-    var linkler = document.querySelectorAll('a[href^="tel:"], a[data-tel]');
-
-    Array.prototype.forEach.call(linkler, function (a) {
+    secT('a[href^="tel:"], a[data-tel]').forEach(function (a) {
       if (dokunmatik) {
-        // Mobil / tablet: bağlantıyı geri ver
         if (a.getAttribute('data-tel')) {
           a.setAttribute('href', a.getAttribute('data-tel'));
           a.removeAttribute('data-tel');
-          a.classList.remove('tel-pasif');
+          a.style.cursor = '';
         }
       } else if (a.getAttribute('href')) {
-        // Masaüstü: bağlantıyı kaldır, numara ekranda kalsın
         a.setAttribute('data-tel', a.getAttribute('href'));
         a.removeAttribute('href');
-        a.classList.add('tel-pasif');
+        a.style.cursor = 'default';
       }
-
-      // "Hemen Ara" gibi eylem adı taşıyan butonlar masaüstünde ölü buton gibi
-      // görünmesin diye numaraya dönüşür; mobilde eski yazısına geri döner.
       var masaustuMetin = a.getAttribute('data-tel-metin');
       if (masaustuMetin) {
+        var hedef = a.querySelector('[data-tel-yazi]') || a;
         if (!dokunmatik && !a.getAttribute('data-tel-eski')) {
-          a.setAttribute('data-tel-eski', a.textContent.trim());
-          a.textContent = masaustuMetin;
+          a.setAttribute('data-tel-eski', hedef.textContent.trim());
+          hedef.textContent = masaustuMetin;
         } else if (dokunmatik && a.getAttribute('data-tel-eski')) {
-          a.textContent = a.getAttribute('data-tel-eski');
+          hedef.textContent = a.getAttribute('data-tel-eski');
           a.removeAttribute('data-tel-eski');
         }
       }
     });
   }
-
   telDurumu();
-  // Cihaz tipi değişirse (tablet klavyeye takıldı, geliştirici aracı vb.) yeniden değerlendir
   if (dokunmatikMQ.addEventListener) dokunmatikMQ.addEventListener('change', telDurumu);
   else if (dokunmatikMQ.addListener) dokunmatikMQ.addListener(telDurumu);
 
-  /* ---------- Footer yılı ---------- */
-  var yil = document.getElementById('yil');
+  /* ---------- Alt bilgi yılı ---------- */
+  var yil = secH('[data-yil]');
   if (yil) yil.textContent = new Date().getFullYear();
 })();
