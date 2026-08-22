@@ -4,28 +4,31 @@
    =========================================================== */
 
 :root{
-  /* Zemin */
-  --siyah:      #08090C;
-  --koyu:       #0E1218;
-  --koyu-2:     #151B24;
+  /* Zemin — kartvizitteki lacivert/mavi ailesi */
+  --siyah:      #0A2247;   /* en koyu lacivert (eski adı korundu) */
+  --koyu:       #0F2E5F;
+  --koyu-2:     #16406F;
   --beyaz:      #FFFFFF;
-  --kagit:      #F4F5F7;
-  --kagit-2:    #E9EBEF;
+  --kagit:      #EAF4FB;   /* buz mavisi */
+  --kagit-2:    #D6E9F7;
 
   /* Metin */
-  --metin:          #10151C;
-  --metin-2:        #5B6472;
+  --metin:          #12283F;
+  --metin-2:        #55708C;
   --metin-ters:     #FFFFFF;
-  --metin-ters-2:   rgba(255,255,255,.62);
+  --metin-ters-2:   rgba(232,242,252,.70);
 
   /* Vurgu */
-  --mavi:       #0B74E5;
-  --mavi-acik:  #4FA8FF;
+  /* Küçük yazı ve buton zemini için: beyazda 5.74, buzda 5.14 kontrast.
+     Kartvizitin #1B84C7 mavisi bu boyutlarda eşiğin altında kalıyordu. */
+  --mavi:        #146BA3;
+  --mavi-parlak: #1B84C7;   /* dekoratif, büyük öğeler */
+  --mavi-acik:   #5EB6E8;   /* koyu zemin üstü */
   --mavi-solgun:#9CCBFF;
   --whatsapp:   #25D366;
 
-  --cizgi:      rgba(16,21,28,.10);
-  --cizgi-ters: rgba(255,255,255,.14);
+  --cizgi:      rgba(15,46,95,.13);
+  --cizgi-ters: rgba(255,255,255,.16);
 
   /* Apple'ın kullandığı yumuşak çıkış eğrisi */
   --egri: cubic-bezier(.16,1,.3,1);
@@ -181,7 +184,7 @@ p{ margin:0 0 1em; }
 
 /* Tam ekran mobil menü */
 .menu-perde{
-  position:fixed; inset:0; z-index:99; background:rgba(8,9,12,.97);
+  position:fixed; inset:0; z-index:99; background:rgba(10,34,71,.97);
   backdrop-filter:blur(24px); -webkit-backdrop-filter:blur(24px);
   display:flex; flex-direction:column; justify-content:center; gap:6px;
   padding:var(--bar-h) 32px 40px; color:#fff;
@@ -224,8 +227,8 @@ p{ margin:0 0 1em; }
 .kahraman-fon::after{
   content:''; position:absolute; inset:0;
   background:
-    linear-gradient(180deg, rgba(8,9,12,.72) 0%, rgba(8,9,12,.28) 34%, rgba(8,9,12,.55) 68%, rgba(8,9,12,.94) 100%),
-    radial-gradient(120% 80% at 20% 90%, rgba(8,9,12,.7), transparent 60%);
+    linear-gradient(180deg, rgba(10,34,71,.74) 0%, rgba(10,34,71,.26) 34%, rgba(10,34,71,.55) 68%, rgba(8,28,58,.95) 100%),
+    radial-gradient(120% 80% at 20% 90%, rgba(10,34,71,.68), transparent 60%);
 }
 
 .kahraman-ic{ position:relative; }
@@ -270,7 +273,7 @@ p{ margin:0 0 1em; }
 .bolum{ padding:clamp(88px,13vw,168px) 0; position:relative; }
 .bolum.dar-ust{ padding-top:clamp(56px,8vw,96px); }
 .bolum.kagit{ background:var(--kagit); }
-.bolum.gece{ background:var(--siyah); color:#fff; }
+.bolum.gece{ background:linear-gradient(168deg, var(--koyu) 0%, var(--siyah) 62%); color:#fff; }
 .bolum.gece .orta,.bolum.gece .buyuk{ color:#fff; }
 
 .bolum-bas{ max-width:24ch; margin-bottom:clamp(40px,6vw,72px); }
@@ -301,10 +304,11 @@ p{ margin:0 0 1em; }
   display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);
   gap:clamp(36px,6vw,88px); align-items:start;
 }
-.hakkinda-gorsel{ position:sticky; top:calc(var(--bar-h) + 28px); }
+/* Görsel sabit dursun: ne yapışkan ne paralaks — metinle birlikte akar */
+.hakkinda-gorsel{ position:static; }
 .cerceve{
   position:relative; border-radius:26px; overflow:hidden; background:var(--kagit-2);
-  box-shadow:0 30px 80px -30px rgba(8,9,12,.45);
+  box-shadow:0 30px 80px -30px rgba(10,34,71,.42);
 }
 .cerceve img{ width:100%; aspect-ratio:4/5; object-fit:cover; }
 .cerceve.genis img{ aspect-ratio:16/10; }
@@ -364,7 +368,7 @@ p{ margin:0 0 1em; }
   transition:transform .55s var(--egri), box-shadow .55s var(--egri);
 }
 .kagit .hizmet{ background:var(--beyaz); border-color:transparent; }
-.hizmet:hover{ transform:translateY(-6px); box-shadow:0 26px 60px -26px rgba(8,9,12,.32); }
+.hizmet:hover{ transform:translateY(-6px); box-shadow:0 26px 60px -26px rgba(15,46,95,.30); }
 .hizmet-no{
   font-size:.76rem; font-weight:700; letter-spacing:.14em; color:var(--mavi);
   margin-bottom:auto;
@@ -386,7 +390,7 @@ p{ margin:0 0 1em; }
 }
 .genis-gorsel::after{
   content:''; position:absolute; inset:0;
-  background:linear-gradient(180deg, rgba(8,9,12,.55), rgba(8,9,12,.12) 40%, rgba(8,9,12,.6));
+  background:linear-gradient(180deg, rgba(10,34,71,.55), rgba(10,34,71,.10) 40%, rgba(10,34,71,.62));
 }
 .genis-gorsel .uzeri{
   position:absolute; inset:auto 0 0 0; padding:0 0 clamp(28px,5vw,54px);
@@ -418,7 +422,7 @@ p{ margin:0 0 1em; }
 .kare figcaption{
   position:absolute; inset:auto 0 0 0; padding:34px 18px 15px; text-align:left;
   font-size:.86rem; font-weight:600; color:#fff;
-  background:linear-gradient(180deg, transparent, rgba(8,9,12,.82));
+  background:linear-gradient(180deg, transparent, rgba(10,34,71,.85));
   opacity:0; transform:translateY(8px);
   transition:opacity .45s var(--egri), transform .45s var(--egri);
 }
@@ -426,7 +430,7 @@ p{ margin:0 0 1em; }
 
 /* Büyütme katmanı */
 .buyutec{
-  position:fixed; inset:0; z-index:300; background:rgba(8,9,12,.94);
+  position:fixed; inset:0; z-index:300; background:rgba(8,28,58,.95);
   backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px);
   display:grid; place-items:center; padding:24px;
   opacity:0; visibility:hidden; transition:opacity .4s var(--egri), visibility .4s;

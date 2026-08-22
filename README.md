@@ -12,7 +12,7 @@ döngüsünde çalışıyor.
 | Kahraman görselin açılışta yakınlaşması | `index.html` üst bölüm | CSS `@keyframes` |
 | Başlığın satır satır aşağıdan gelmesi | `index.html` `h1` | CSS `@keyframes` + `overflow:hidden` |
 | Kaydırdıkça kelimelerin koyulaşması | Manifesto bölümü | `main.js` → manifestoGuncelle |
-| Görsellerin kabından yavaş kayması | Hakkında + geniş görsel | `main.js` → paralaksGuncelle |
+| Görselin kabından yavaş kayması | Klinik pilates geniş görseli | `main.js` → paralaksGuncelle |
 | Bölümlerin belirerek yerleşmesi | `.bel` sınıflı her öğe | IntersectionObserver |
 | Üst barın gizlenip görünmesi, koyu bölümde beyaza dönmesi | Tüm sayfalar | `main.js` → barGuncelle |
 | Yatay kaydırmalı raylar (hizmetler, galeri) | `index.html` | `scroll-snap` + sürükleme |
@@ -161,11 +161,29 @@ görünür:
 
 | Öğe | Paralaks | Görsel ölçeği | Taşma payı |
 |---|---|---|---|
-| `.cerceve.paralaks` | %8 | `scale(1.20)` | %10 |
 | `.genis-gorsel` | %10 | `scale(1.24)` | %12 |
+
+Hakkında bölümündeki görselde paralaks **yok** — sabit duruyor, sayfayla birlikte akıyor.
 
 Yüzde kullanmak şart: sabit piksel değeri, kabın yüksekliği ekrana göre değiştiği için
 dar ekranlarda boşluk açıyordu.
+
+## Renk paleti
+
+Kartvizitteki lacivert/mavi ailesi. Koyu bölümler siyah değil lacivert.
+
+| Değişken | Değer | Nerede |
+|---|---|---|
+| `--siyah` | `#0A2247` | En koyu lacivert; kahraman bölüm, alt bilgi |
+| `--koyu` | `#0F2E5F` | Koyu bölümlerin gradyan başlangıcı |
+| `--kagit` | `#EAF4FB` | Buz mavisi bölüm zemini |
+| `--mavi` | `#146BA3` | Butonlar, bağlantılar, küçük yazı |
+| `--mavi-parlak` | `#1B84C7` | Kartvizitin mavisi; dekoratif, büyük öğeler |
+| `--mavi-acik` | `#5EB6E8` | Koyu zemin üstündeki vurgular |
+
+`--mavi` neden kartvizitin tonundan koyu: `#1B84C7` beyaz zeminde küçük yazıda 4.06,
+buz zeminde 3.64 kontrast veriyordu — WCAG AA eşiği 4.5. `#146BA3` ile bu değerler
+5.74 ve 5.14'e çıktı. Kartvizitin tonu `--mavi-parlak` olarak duruyor.
 
 ## Notlar
 
