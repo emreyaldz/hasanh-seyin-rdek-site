@@ -6,6 +6,15 @@
 (function () {
   'use strict';
 
+  // Eski .html adresiyle açılan sayfalarda uzantıyı adres çubuğundan kaldır.
+  if (/^https?:$/.test(window.location.protocol) && /\.html$/.test(window.location.pathname)) {
+    window.history.replaceState(
+      null,
+      '',
+      window.location.pathname.slice(0, -5) + window.location.search + window.location.hash
+    );
+  }
+
   var azHareket = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var secH = function (s) { return document.querySelector(s); };
   var secT = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
@@ -428,7 +437,7 @@
   cerezBant.innerHTML =
     '<div class="cerez-metin">' +
       '<strong>Gizliliğiniz sizin kontrolünüzde</strong>' +
-      '<p>Tercihinizi hatırlamak için zorunlu yerel depolama kullanıyoruz. Google Haritalar yalnızca izin verirseniz yüklenir. <a href="/cerez-politikasi/">Ayrıntılı bilgi</a></p>' +
+      '<p>Tercihinizi hatırlamak için zorunlu yerel depolama kullanıyoruz. Google Haritalar yalnızca izin verirseniz yüklenir. <a href="cerez-politikasi">Ayrıntılı bilgi</a></p>' +
     '</div>' +
     '<div class="cerez-eylemler">' +
       '<button type="button" class="cerez-eylem" data-cerez-kabul>Tümünü kabul et</button>' +
