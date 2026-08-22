@@ -202,6 +202,24 @@ başlangıçta ikisi de lacivertti ve birbirine karışıyordu.
 | **Kapanış** | **buz mavisi `#EAF4FB`** + üstte 1px çizgi |
 | Alt bilgi | lacivert `#0A2247` + üstte 3px çizgi |
 
+## Yatay raylar (hizmetler, galeri)
+
+`grid-auto-flow: column` + `scroll-snap`. Sütun genişliği için **yüzde ile birlikte
+`minmax(0, ...)` kullanılmamalı**: alt sınır 0 olunca tarayıcı sütunları çökertiyor
+ve kartlar 62px'e düşüyor. Ya gerçek bir alt sınır (`minmax(330px, 33%)`) ya da
+doğrudan `vw` verilmeli.
+
+| Kırılım | Hizmet kartı | Galeri karesi |
+|---|---|---|
+| 1081px ve üstü | `minmax(330px, 33%)` | `minmax(260px, 26%)` |
+| 761–1080px | `minmax(300px, 54%)` | `minmax(240px, 38%)` |
+| 421–760px | `82vw` | `64vw` |
+| 420px ve altı | `86vw` | `70vw` |
+
+Rayın dikey `padding`'i de şart: `overflow-x:auto`, `overflow-y`'yi de `auto`
+yaptığı için hover'da 6px kalkan kart üstten kırpılıyordu. İçeriden pay verilip
+dışarıdan negatif `margin` ile geri alınıyor.
+
 ## Notlar
 
 - Sağlık hizmeti tanıtımında sonuç vaat eden ifadeler ("kesin çözüm", "garantili
