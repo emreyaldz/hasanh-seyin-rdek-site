@@ -6,8 +6,10 @@
 (function () {
   'use strict';
 
-  // Eski .html adresiyle açılan sayfalarda uzantıyı adres çubuğundan kaldır.
-  if (/^https?:$/.test(window.location.protocol) && /\.html$/.test(window.location.pathname)) {
+  var webOrtami = /^https?:$/.test(window.location.protocol);
+
+  // Yayında eski .html adresiyle açılan sayfalarda uzantıyı adres çubuğundan kaldır.
+  if (webOrtami && /\.html$/.test(window.location.pathname)) {
     window.history.replaceState(
       null,
       '',
@@ -18,6 +20,16 @@
   var azHareket = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var secH = function (s) { return document.querySelector(s); };
   var secT = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
+
+  // Dosyaya çift tıklayarak açıldığında .html bağlantıları çalışır.
+  // GitHub Pages üzerinde aynı bağlantılar uzantısız görünür.
+  if (webOrtami) {
+    var siteSayfasi = /^(index|sss|iletisim|gizlilik-kvkk|kullanim-kosullari|cerez-politikasi)\.html(?=([?#]|$))/;
+    secT('a[href]').forEach(function (baglanti) {
+      var adres = baglanti.getAttribute('href');
+      if (siteSayfasi.test(adres)) baglanti.setAttribute('href', adres.replace('.html', ''));
+    });
+  }
 
   /* -----------------------------------------------------------
      1) Üst bar — kaydırma yönüne göre gizlen, koyu bölümde beyaz
@@ -437,7 +449,7 @@
   cerezBant.innerHTML =
     '<div class="cerez-metin">' +
       '<strong>Gizliliğiniz sizin kontrolünüzde</strong>' +
-      '<p>Tercihinizi hatırlamak için zorunlu yerel depolama kullanıyoruz. Google Haritalar yalnızca izin verirseniz yüklenir. <a href="cerez-politikasi">Ayrıntılı bilgi</a></p>' +
+      '<p>Tercihinizi hatırlamak için zorunlu yerel depolama kullanıyoruz. Google Haritalar yalnızca izin verirseniz yüklenir. <a href="' + (webOrtami ? 'cerez-politikasi' : 'cerez-politikasi.html') + '">Ayrıntılı bilgi</a></p>' +
     '</div>' +
     '<div class="cerez-eylemler">' +
       '<button type="button" class="cerez-eylem" data-cerez-kabul>Tümünü kabul et</button>' +

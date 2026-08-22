@@ -44,8 +44,9 @@ derleme adımı olmadığı için şablon sistemi yok. Menüde bir değişiklik 
 **tüm sayfalarda** yapman gerekir.
 
 Ana sayfadaki menü linkleri `#hakkinda` gibi çıpalar; alt sayfalarda aynı bağlantılar
-`index#hakkinda` şeklindedir. GitHub Pages sayfaları uzantısız adreslerle açar;
-URL'de `.html` görünmez.
+`index.html#hakkinda` şeklindedir. Dosyaya çift tıklayarak yerelde açıldığında bu
+bağlantılar normal çalışır. GitHub Pages üzerinde JavaScript bağlantılardaki uzantıyı
+otomatik kaldırır; URL'de `.html` görünmez.
 
 ## Yerelde çalıştırma
 
