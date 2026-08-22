@@ -176,8 +176,8 @@ Kartvizitteki lacivert/mavi ailesi. Koyu bölümler siyah değil lacivert.
 |---|---|---|
 | `--siyah` | `#0A2247` | En koyu lacivert; kahraman bölüm, alt bilgi |
 | `--koyu` | `#0F2E5F` | Koyu bölümlerin gradyan başlangıcı |
-| `--kagit` | `#EAF4FB` | Buz mavisi bölüm zemini |
-| `--vurgu` | `#0F5A8E` | Kapanış bandı — sayfadaki tek dolu marka rengi alanı |
+| `--kagit` | `#EAF4FB` | Buz mavisi — `iletisim.html` konum bölümü |
+| `--vurgu` | `#0F5A8E` | Dolu marka rengi bölümler: Hakkında ve kapanış |
 | `--mavi` | `#146BA3` | Butonlar, bağlantılar, küçük yazı |
 | `--mavi-parlak` | `#1B84C7` | Kartvizitin mavisi; dekoratif, büyük öğeler |
 | `--mavi-acik` | `#5EB6E8` | Koyu zemin üstündeki vurgular |
@@ -195,7 +195,7 @@ başlangıçta ikisi de lacivertti ve birbirine karışıyordu.
 |---|---|
 | Kahraman | lacivert `#0A2247` |
 | Manifesto | beyaz |
-| Hakkında | buz mavisi `#EAF4FB` |
+| Hakkında | **mavi `#0F5A8E`** |
 | Hizmetler | beyaz |
 | Klinik Pilates | lacivert gradyan |
 | Kliniğimiz | beyaz |

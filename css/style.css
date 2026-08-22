@@ -283,6 +283,15 @@ p{ margin:0 0 1em; }
 .bolum.vurgu .buyuk,.bolum.vurgu .orta{ color:#fff; }
 .bolum.vurgu .giris{ color:var(--vurgu-yazi); }
 .bolum.vurgu .etiket{ color:#BEDDF6; }
+/* Mavi zeminde açık zemine göre ayarlanmış öğelerin karşılıkları */
+.bolum.vurgu .olcut-sirasi,
+.bolum.vurgu .olcut{ border-color:rgba(255,255,255,.24); }
+.bolum.vurgu .olcut span{ color:var(--vurgu-yazi); }
+.bolum.vurgu .metin-link{ color:#BEDDF6; }
+.bolum.vurgu .metin-link:hover{ color:#fff; }
+.bolum.vurgu .cerceve{ box-shadow:0 30px 80px -30px rgba(4,26,45,.55); }
+.bolum.vurgu .liste-cizgi li{ border-color:rgba(255,255,255,.24); }
+.bolum.vurgu .liste-cizgi svg{ color:#BEDDF6; }
 .bolum.gece .orta,.bolum.gece .buyuk{ color:#fff; }
 
 .bolum-bas{ max-width:24ch; margin-bottom:clamp(40px,6vw,72px); }
