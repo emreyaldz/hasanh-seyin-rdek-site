@@ -237,7 +237,11 @@ p{ margin:0 0 1em; }
 
 .kahraman-ic{ position:relative; }
 .kahraman h1{ margin:0 0 26px; }
-.kahraman h1 .sat{ display:block; overflow:hidden; }
+.kahraman h1 .sat{
+  display:block; overflow:hidden;
+  /* Başlık animasyonunun kesme alanında ş/ç gibi harflerin alt uzantıları kaybolmasın. */
+  padding-bottom:.12em; margin-bottom:-.12em;
+}
 .kahraman h1 .sat > span{
   display:block; transform:translateY(105%);
   animation:satirKalk 1.15s var(--egri) forwards;
