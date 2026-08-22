@@ -309,8 +309,10 @@ p{ margin:0 0 1em; }
   display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);
   gap:clamp(36px,6vw,88px); align-items:start;
 }
-/* Görsel sabit dursun: ne yapışkan ne paralaks — metinle birlikte akar */
-.hakkinda-gorsel{ position:static; }
+/* Görsel sabit dursun: ne yapışkan ne paralaks — metinle birlikte akar.
+   align-self:center: yazı sütunu daha uzun olduğu için fotoğraf ona göre
+   dikeyde ortalanır; yalnızca fotoğraf ortalanır, yazı üstte kalır. */
+.hakkinda-gorsel{ position:static; align-self:center; }
 .cerceve{
   position:relative; border-radius:26px; overflow:hidden; background:var(--kagit-2);
   box-shadow:0 30px 80px -30px rgba(10,34,71,.42);
