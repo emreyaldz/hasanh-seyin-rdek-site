@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>İletişim ve Randevu | Fzt. Hasan Hüseyin Ördek — Antakya</title>
 <meta name="description" content="Fzt. Hasan Hüseyin Ördek fizik tedavi ve klinik pilates kliniği. Adres: Subaşı Mahallesi, Samandağ Caddesi No: 226, Antakya. Randevu: 0539 488 21 76">
-<meta name="theme-color" content="#0F2E5F">
+<meta name="theme-color" content="#0A2247">
 
-<!-- TODO (domain bağlandıktan sonra): canonical satırının yorumunu kaldır, adresi güncelle -->
+<!-- TODO (domain bağlandıktan sonra): yorumu kaldır, adresi gerçek domainle değiştir -->
 <!-- <link rel="canonical" href="https://ORNEK-DOMAIN.com/iletisim.html"> -->
 
 <meta property="og:type" content="website">
@@ -23,197 +23,218 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 
-<!-- JavaScript kapaliysa icerik gizli kalmasin -->
 <script>document.documentElement.className += ' js';</script>
 </head>
 <body>
 
-<a href="#icerik" class="skip-link">İçeriğe geç</a>
+<a href="#icerik" class="atla">İçeriğe geç</a>
 
-<!-- ================= ÜST BAR ================= -->
-<header class="site-header" id="header">
-  <div class="wrap header-inner">
-    <a href="index.html" class="logo" aria-label="Ana sayfa">
-      <span class="logo-mark" aria-hidden="true">
-        <svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="6.5" r="3.4" fill="currentColor"/><path d="M6 13.5h20M16 13v14M11 27l5-7 5 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </span>
-      <span class="logo-text">
-        <strong>Fzt. Hasan Hüseyin Ördek</strong>
-        <small>Fizik Tedavi ve Rehabilitasyon</small>
-      </span>
+<!-- ===================== ÜST BAR ===================== -->
+<header class="bar ters" id="bar">
+  <div class="bar-ic">
+    <a href="index.html" class="marka" aria-label="Ana sayfa">
+      <b>Fzt. Hasan Hüseyin Ördek</b>
+      <span>Fizik Tedavi ve Rehabilitasyon</span>
     </a>
 
-    <nav class="nav" id="nav" aria-label="Ana menü">
+    <nav class="menu" aria-label="Ana menü">
+      <a href="index.html">Ana Sayfa</a>
       <a href="index.html#hakkinda">Hakkında</a>
       <a href="index.html#hizmetler">Hizmetler</a>
       <a href="index.html#pilates">Klinik Pilates</a>
       <a href="index.html#klinik">Kliniğimiz</a>
       <a href="sss.html">S.S.S.</a>
-      <a href="iletisim.html" class="aktif" aria-current="page">İletişim</a>
-      <a href="https://wa.me/905394882176" target="_blank" rel="noopener" class="btn btn-primary nav-cta">Randevu Al</a>
+      <a href="iletisim.html" aria-current="page">İletişim</a>
+      <a href="https://wa.me/905394882176" target="_blank" rel="noopener" class="dugme kucuk menu-cta">Randevu Al</a>
     </nav>
 
-    <button class="nav-toggle" id="navToggle" aria-label="Menüyü aç" aria-expanded="false" aria-controls="nav">
-      <span></span><span></span><span></span>
+    <button class="menu-ac" aria-label="Menüyü aç" aria-expanded="false" aria-controls="perde">
+      <i></i><i></i>
     </button>
   </div>
 </header>
 
+<nav class="menu-perde" id="perde" aria-label="Mobil menü">
+  <a href="index.html">Ana Sayfa</a>
+  <a href="index.html#hakkinda">Hakkında</a>
+  <a href="index.html#hizmetler">Hizmetler</a>
+  <a href="index.html#pilates">Klinik Pilates</a>
+  <a href="index.html#klinik">Kliniğimiz</a>
+  <a href="sss.html">S.S.S.</a>
+  <a href="iletisim.html" aria-current="page">İletişim</a>
+  <div class="perde-alt">
+    <span>0539 488 21 76</span>
+    <span>Subaşı Mah. Samandağ Cad. No: 226, Antakya</span>
+  </div>
+</nav>
+
 <main id="icerik">
 
-<!-- ================= SAYFA BAŞLIĞI ================= -->
-<section class="page-banner">
-  <div class="wrap narrow">
-    <nav class="breadcrumb" aria-label="Konum">
-      <a href="index.html">Ana Sayfa</a><span aria-hidden="true">›</span><span>İletişim</span>
-    </nav>
-    <h1>İletişim ve Randevu</h1>
-    <p class="lead">
-      Şikâyetinizi kısaca anlatın, size uygun gün ve saati birlikte belirleyelim.
-      Klinik randevu ile çalışır.
-    </p>
+<!-- ===================== İLETİŞİM BAŞLIĞI ===================== -->
+<section class="bolum gece iletisim-hero" data-bar="ters">
+  <div class="wrap">
+    <div class="bolum-bas genis">
+      <span class="etiket ters">İletişim</span>
+      <h1 class="buyuk" style="margin-bottom:.3em">Randevu oluşturalım.</h1>
+      <p class="giris ters">
+        İhtiyacınızı kısaca paylaşın; size uygun gün ve saati birlikte planlayalım.
+        Kliniğimizde görüşmeler randevu ile planlanır.
+      </p>
+    </div>
   </div>
 </section>
 
-<!-- ================= İLETİŞİM KARTLARI ================= -->
-<section class="section">
+<!-- ===================== İLETİŞİM KARTLARI ===================== -->
+<section class="iletisim-kartlar">
   <div class="wrap">
-    <div class="iletisim-kartlar">
-      <a class="ik ik-vurgu reveal" href="https://wa.me/905394882176" target="_blank" rel="noopener">
-        <span class="ik-ico ik-wa"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.48-1.77-1.66-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.48-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.06 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.86 9.86 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2z"/></svg></span>
-        <h3>WhatsApp</h3>
-        <p>En hızlı yol. Mesaj bırakın, en kısa sürede dönüş yapılır.</p>
-        <span class="ik-deger">0539 488 21 76</span>
+    <div class="iletisim-izgara">
+      <a class="ikart ikart-wa bel" href="https://wa.me/905394882176" target="_blank" rel="noopener">
+        <span class="ikart-ikon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.48-1.77-1.66-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.48-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.06 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.86 9.86 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2z"/></svg></span>
+        <span class="ust">WhatsApp</span>
+        <p class="not">En hızlı yol. Mesaj bırakın, en kısa sürede dönüş yapılır.</p>
+        <span class="deger">0539 488 21 76</span>
       </a>
 
-      <a class="ik reveal" href="tel:+905394882176">
-        <span class="ik-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
-        <h3>Telefon</h3>
-        <p>Doğrudan konuşmak isterseniz çalışma saatleri içinde arayabilirsiniz.</p>
-        <span class="ik-deger">0539 488 21 76</span>
+      <a class="ikart bel bel-gec" href="tel:+905394882176" data-tel-metin="0539 488 21 76">
+        <span class="ikart-ikon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+        <span class="ust">Telefon</span>
+        <p class="not">Doğrudan konuşmak isterseniz çalışma saatleri içinde arayabilirsiniz.</p>
+        <span class="deger" data-tel-yazi>0539 488 21 76</span>
       </a>
 
-      <div class="ik reveal">
-        <span class="ik-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span>
-        <h3>Çalışma Saatleri</h3>
+      <div class="ikart bel bel-gec2">
+        <span class="ikart-ikon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span>
+        <span class="ust">Çalışma Saatleri</span>
         <!-- TODO: Gerçek çalışma saatleri ile değiştirilecek -->
-        <p>Randevu ile çalışıyoruz; saatinizi önceden ayarlamanızı rica ederiz.</p>
-        <span class="ik-deger">
-          Pazartesi – Cumartesi<br>09:00 – 19:00<br>
-          <em>Pazar kapalı</em>
-        </span>
+        <p class="not">Randevu ile çalışıyoruz; saatinizi önceden ayarlamanızı rica ederiz.</p>
+        <span class="deger">Pazartesi – Cumartesi<br>09:00 – 19:00<br><em>Pazar kapalı</em></span>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ================= ADRES + HARİTA ================= -->
-<section class="section section-tint">
-  <div class="wrap two-col">
-    <div class="col-text reveal">
-      <p class="eyebrow">Konum</p>
-      <h2>Kliniğe nasıl gelinir?</h2>
+<!-- ===================== KONUM ===================== -->
+<section class="bolum kagit">
+  <div class="wrap ikili">
+    <div>
+      <span class="etiket bel">Konum</span>
+      <h2 class="buyuk bel">Kliniğe nasıl gelinir?</h2>
       <!-- TODO: İl/ilçe bilgisini teyit et -->
-      <p class="adres-blok">
+      <p class="adres-satir bel bel-gec">
         Subaşı Mahallesi<br>
         Samandağ Caddesi No: 226<br>
         Antakya / Hatay
       </p>
-      <p>
+      <p class="giris bel bel-gec">
         Klinik, Samandağ Caddesi üzerinde zemin katta yer alıyor. Giriş cadde
         tarafındadır; bekleme alanı, soyunma kabini ve WC bulunmaktadır.
       </p>
-      <div class="hero-actions">
+      <div class="dugmeler bel bel-gec2" style="margin-top:28px">
         <!-- TODO: Google Haritalar işletme kaydı açılınca bu linki kayıt adresiyle değiştir -->
         <a href="https://www.google.com/maps/dir/?api=1&destination=Suba%C5%9F%C4%B1%20Mahallesi%20Samanda%C4%9F%20Caddesi%20No%20226%20Antakya%20Hatay"
-           class="btn btn-primary" target="_blank" rel="noopener">
-          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg>
-          Yol Tarifi Al
+           class="dugme" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg>
+          Yol tarifi al
         </a>
-        <a href="tel:+905394882176" class="btn btn-ghost" data-tel-metin="0539 488 21 76">Konumu Sor</a>
+        <a href="tel:+905394882176" class="dugme hayalet" data-tel-metin="0539 488 21 76">
+          <span data-tel-yazi>Konumu sor</span>
+        </a>
       </div>
     </div>
 
-    <div class="col-media reveal">
-      <div class="map-frame">
-        <!-- TODO: Google Haritalar'daki işletme kaydı gelince embed linkini güncelle -->
-        <iframe
-          title="Klinik konumu — Subaşı Mahallesi, Samandağ Caddesi No: 226"
-          src="https://maps.google.com/maps?q=Suba%C5%9F%C4%B1%20Mahallesi%20Samanda%C4%9F%20Caddesi%20No%20226%20Antakya%20Hatay&t=&z=15&ie=UTF8&iwloc=&output=embed"
-          loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-      </div>
+    <div class="harita bel bel-gec">
+      <!-- TODO: Google Haritalar'daki işletme kaydı gelince embed linkini güncelle -->
+      <iframe
+        title="Klinik konumu — Subaşı Mahallesi, Samandağ Caddesi No: 226"
+        src="https://maps.google.com/maps?q=Suba%C5%9F%C4%B1%20Mahallesi%20Samanda%C4%9F%20Caddesi%20No%20226%20Antakya%20Hatay&t=&z=15&ie=UTF8&iwloc=&output=embed"
+        loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
     </div>
   </div>
 </section>
 
-<!-- ================= RANDEVU ÖNCESİ ================= -->
-<section class="section">
-  <div class="wrap narrow">
-    <div class="section-head reveal">
-      <p class="eyebrow">Randevu öncesi</p>
-      <h2>İlk gelişinizde neler faydalı olur?</h2>
+<!-- ===================== RANDEVU ÖNCESİ ===================== -->
+<section class="bolum">
+  <div class="wrap ikili">
+    <div>
+      <span class="etiket bel">Randevu öncesi</span>
+      <h2 class="buyuk bel">İlk gelişinizde<br>neler faydalı olur?</h2>
+      <p class="giris bel bel-gec">
+        Hiçbiri zorunlu değil, ama getirebilirseniz ilk değerlendirme daha hızlı ilerler.
+      </p>
+      <p class="bel bel-gec2" style="margin-top:24px">
+        <a href="sss.html" class="metin-link">
+          Sık sorulan soruların tamamı
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </p>
     </div>
-    <ul class="check-list reveal randevu-liste">
-      <li>Varsa MR, röntgen veya doktor raporunuz</li>
-      <li>Kullandığınız ilaçların listesi</li>
-      <li>Hareket etmenizi kısıtlamayan rahat bir kıyafet</li>
-      <li>Klinik pilates için kaymaz taban çorap</li>
-      <li>Şikâyetinizin ne zaman ve nasıl başladığına dair kısa bir özet</li>
+
+    <ul class="liste-cizgi bel bel-gec">
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Varsa MR, röntgen veya doktor raporunuz</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Kullandığınız ilaçların listesi</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Hareketi kısıtlamayan rahat bir kıyafet</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Klinik pilates için kaymaz taban çorap</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Şikâyetinizin ne zaman ve nasıl başladığına dair kısa bir özet</li>
     </ul>
-    <p class="note reveal">
-      Daha fazla soru için <a href="sss.html">sık sorulan sorular</a> sayfasına göz atabilirsiniz.
-    </p>
   </div>
 </section>
 
-<!-- ================= KAPANIŞ ÇAĞRISI ================= -->
-<section class="section section-dark cta-band">
-  <div class="wrap narrow cta-inner reveal">
-    <p class="eyebrow light">Randevu</p>
-    <h2>Hemen başlayalım</h2>
-    <p class="lead-dark">
-      Şikâyetinizi kısaca yazın, size uygun gün ve saati birlikte belirleyelim.
+<!-- ===================== KAPANIŞ ===================== -->
+<section class="bolum kagit kapanis">
+  <div class="wrap dar">
+    <span class="etiket bel">Randevu</span>
+    <h2 class="buyuk bel">Hemen başlayalım.</h2>
+    <p class="giris bel bel-gec">
+      Ağrınızı kısaca yazın, size uygun gün ve saati birlikte belirleyelim.
     </p>
-    <div class="hero-actions cta-actions">
-      <a href="https://wa.me/905394882176" target="_blank" rel="noopener" class="btn btn-whatsapp btn-lg">WhatsApp'tan Yaz</a>
-      <a href="tel:+905394882176" class="btn btn-outline-light btn-lg" data-tel-metin="0539 488 21 76">Hemen Ara</a>
+    <div class="dugmeler bel bel-gec2" style="margin-top:34px">
+      <a href="https://wa.me/905394882176" target="_blank" rel="noopener" class="dugme wa">WhatsApp'tan yaz</a>
+      <a href="tel:+905394882176" class="dugme hayalet" data-tel-metin="0539 488 21 76">
+        <span data-tel-yazi>Hemen ara</span>
+      </a>
     </div>
   </div>
 </section>
 
 </main>
 
-<!-- ================= FOOTER ================= -->
-<footer class="site-footer">
-  <div class="wrap footer-grid">
+<!-- ===================== ALT BİLGİ ===================== -->
+<footer class="alt" data-bar="ters">
+  <div class="wrap alt-izgara">
     <div>
-      <p class="footer-brand">Fzt. Hasan Hüseyin Ördek</p>
-      <p class="footer-sub">Fizik Tedavi ve Rehabilitasyon · Klinik Pilates</p>
+      <p class="alt-marka">Fzt. Hasan Hüseyin Ördek</p>
+      <p style="margin:0">Fizik Tedavi ve Rehabilitasyon · Klinik Pilates</p>
     </div>
-    <nav class="footer-nav" aria-label="Alt menü">
-      <a href="index.html#hakkinda">Hakkında</a>
-      <a href="index.html#hizmetler">Hizmetler</a>
-      <a href="index.html#pilates">Klinik Pilates</a>
-      <a href="index.html#klinik">Kliniğimiz</a>
-      <a href="sss.html">S.S.S.</a>
-      <a href="iletisim.html">İletişim</a>
-    </nav>
-    <div class="footer-contact">
-      <a href="tel:+905394882176">0539 488 21 76</a>
-      <span>Subaşı Mah. Samandağ Cad. No: 226, Antakya</span>
+    <div>
+      <h4>Sayfalar</h4>
+      <nav class="alt-liste" aria-label="Alt menü">
+        <a href="index.html#hakkinda">Hakkında</a>
+        <a href="index.html#hizmetler">Hizmetler</a>
+        <a href="index.html#pilates">Klinik Pilates</a>
+        <a href="index.html#klinik">Kliniğimiz</a>
+        <a href="sss.html">S.S.S.</a>
+        <a href="iletisim.html">İletişim</a>
+      </nav>
+    </div>
+    <div>
+      <h4>İletişim</h4>
+      <div class="alt-liste">
+        <a href="tel:+905394882176">0539 488 21 76</a>
+        <span>Subaşı Mah. Samandağ Cad. No: 226<br>Antakya / Hatay</span>
+      </div>
     </div>
   </div>
-  <div class="wrap footer-bottom">
-    <span>&copy; <span id="yil">2026</span> Fzt. Hasan Hüseyin Ördek. Tüm hakları saklıdır.</span>
+  <div class="wrap alt-son">
+    <span>&copy; <span data-yil>2026</span> Fzt. Hasan Hüseyin Ördek. Tüm hakları saklıdır.</span>
     <span>Sitedeki bilgiler tanıtım amaçlıdır, tıbbi tavsiye yerine geçmez.</span>
   </div>
 </footer>
 
-<!-- ================= MOBİL ALT BAR ================= -->
-<div class="mobile-bar">
+<!-- ===================== MOBİL ALT ÇUBUK ===================== -->
+<div class="mobil-cubuk">
   <a href="tel:+905394882176">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
     Ara
@@ -224,7 +245,6 @@
   </a>
 </div>
 
-<!-- Google'ın işletmeyi tanıması için yapısal veri -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",

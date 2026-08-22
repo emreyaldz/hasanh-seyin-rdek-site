@@ -3,6 +3,22 @@
 Üç sayfalık tanıtım sitesi. Düz HTML + CSS + JavaScript; derleme adımı yok,
 dosyaları GitHub'a atmak yayınlamak için yeterli.
 
+**Tasarım:** koyu zemin, büyük tipografi, kaydırmaya bağlı hareket. Kütüphane
+kullanılmıyor; tüm animasyonlar `transform` üzerinden ve tek bir `requestAnimationFrame`
+döngüsünde çalışıyor.
+
+| Hareket | Nerede | Nasıl |
+|---|---|---|
+| Kahraman görselin açılışta yakınlaşması | `index.html` üst bölüm | CSS `@keyframes` |
+| Başlığın satır satır aşağıdan gelmesi | `index.html` `h1` | CSS `@keyframes` + `overflow:hidden` |
+| Kaydırdıkça kelimelerin koyulaşması | Manifesto bölümü | `main.js` → manifestoGuncelle |
+| Görselin kabından yavaş kayması | Klinik pilates geniş görseli | `main.js` → paralaksGuncelle |
+| Bölümlerin belirerek yerleşmesi | `.bel` sınıflı her öğe | IntersectionObserver |
+| Üst barın gizlenip görünmesi, koyu bölümde beyaza dönmesi | Tüm sayfalar | `main.js` → barGuncelle |
+| Yatay kaydırmalı raylar (hizmetler, galeri) | `index.html` | `scroll-snap` + sürükleme |
+
+`prefers-reduced-motion` açıksa hareketlerin tamamı devre dışı kalıyor.
+
 ## Klasör yapısı
 
 ```
@@ -135,6 +151,74 @@ Galeri görselleri için ayrıca `760px`'lik bir `-sm.webp` sürümü üretilmel
   sağlıyor; başka bir butona da aynı davranış isteniyorsa o özniteliği eklemek yeterli.
 - Ayrım ekran genişliğine değil `(hover: none), (pointer: coarse)` medya sorgusuna
   bakar; yani tarayıcıyı küçültmek bağlantıyı geri getirmez, gerçek dokunmatik cihaz gerekir.
+
+## Paralaks nasıl ayarlanır
+
+Bir görselin kaydırmayla kayması için kabına `data-paralaks="8"` yazılır — bu değer
+**kabın yüksekliğinin yüzdesi** demektir, piksel değil. Görselin `scale()` değeriyle
+kazandığı taşma payı bu yüzdeden büyük olmak zorunda, yoksa kaydırınca kenarda boşluk
+görünür:
+
+| Öğe | Paralaks | Görsel ölçeği | Taşma payı |
+|---|---|---|---|
+| `.genis-gorsel` | %10 | `scale(1.24)` | %12 |
+
+Hakkında bölümündeki görselde paralaks **yok** — sabit duruyor, sayfayla birlikte akıyor.
+
+Yüzde kullanmak şart: sabit piksel değeri, kabın yüksekliği ekrana göre değiştiği için
+dar ekranlarda boşluk açıyordu.
+
+## Renk paleti
+
+Kartvizitteki lacivert/mavi ailesi. Koyu bölümler siyah değil lacivert.
+
+| Değişken | Değer | Nerede |
+|---|---|---|
+| `--siyah` | `#0A2247` | En koyu lacivert; kahraman bölüm, alt bilgi |
+| `--koyu` | `#0F2E5F` | Koyu bölümlerin gradyan başlangıcı |
+| `--kagit` | `#EAF4FB` | Buz mavisi bölüm zemini: Hakkında, kapanış, konum |
+| `--kagit-cizgi` | `rgba(15,46,95,.18)` | Buz mavisi bölümlerin üst sınırı |
+| `--mavi` | `#146BA3` | Butonlar, bağlantılar, küçük yazı |
+| `--mavi-parlak` | `#1B84C7` | Kartvizitin mavisi; dekoratif, büyük öğeler |
+| `--mavi-acik` | `#5EB6E8` | Koyu zemin üstündeki vurgular |
+
+`--mavi` neden kartvizitin tonundan koyu: `#1B84C7` beyaz zeminde küçük yazıda 4.06,
+buz zeminde 3.64 kontrast veriyordu — WCAG AA eşiği 4.5. `#146BA3` ile bu değerler
+5.74 ve 5.14'e çıktı. Kartvizitin tonu `--mavi-parlak` olarak duruyor.
+
+### Bölüm sırası ve zemin renkleri
+
+Komşu iki bölüm asla aynı zeminde olmamalı; kapanış bölümü ile alt bilgi
+başlangıçta ikisi de lacivertti ve birbirine karışıyordu.
+
+| Bölüm | Zemin |
+|---|---|
+| Kahraman | lacivert `#0A2247` |
+| Manifesto | beyaz |
+| Hakkında | buz mavisi `#EAF4FB` |
+| Hizmetler | beyaz |
+| Klinik Pilates | lacivert gradyan |
+| Kliniğimiz | beyaz |
+| **Kapanış** | **buz mavisi `#EAF4FB`** + üstte 1px çizgi |
+| Alt bilgi | lacivert `#0A2247` + üstte 3px çizgi |
+
+## Yatay raylar (hizmetler, galeri)
+
+`grid-auto-flow: column` + `scroll-snap`. Sütun genişliği için **yüzde ile birlikte
+`minmax(0, ...)` kullanılmamalı**: alt sınır 0 olunca tarayıcı sütunları çökertiyor
+ve kartlar 62px'e düşüyor. Ya gerçek bir alt sınır (`minmax(330px, 33%)`) ya da
+doğrudan `vw` verilmeli.
+
+| Kırılım | Hizmet kartı | Galeri karesi |
+|---|---|---|
+| 1081px ve üstü | `minmax(330px, 33%)` | `minmax(260px, 26%)` |
+| 761–1080px | `minmax(300px, 54%)` | `minmax(240px, 38%)` |
+| 421–760px | `82vw` | `64vw` |
+| 420px ve altı | `86vw` | `70vw` |
+
+Rayın dikey `padding`'i de şart: `overflow-x:auto`, `overflow-y`'yi de `auto`
+yaptığı için hover'da 6px kalkan kart üstten kırpılıyordu. İçeriden pay verilip
+dışarıdan negatif `margin` ile geri alınıyor.
 
 ## Notlar
 

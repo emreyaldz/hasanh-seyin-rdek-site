@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Sık Sorulan Sorular | Fzt. Hasan Hüseyin Ördek</title>
 <meta name="description" content="Fizik tedavi ve klinik pilates seansları hakkında sık sorulan sorular: seans süresi, kaç seans gerektiği, randevu, hazırlık ve ödeme bilgileri.">
-<meta name="theme-color" content="#0F2E5F">
+<meta name="theme-color" content="#0A2247">
 
-<!-- TODO (domain bağlandıktan sonra): canonical satırının yorumunu kaldır, adresi güncelle -->
+<!-- TODO (domain bağlandıktan sonra): yorumu kaldır, adresi gerçek domainle değiştir -->
 <!-- <link rel="canonical" href="https://ORNEK-DOMAIN.com/sss.html"> -->
 
 <meta property="og:type" content="website">
@@ -23,201 +23,214 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 
-<!-- JavaScript kapaliysa icerik gizli kalmasin -->
 <script>document.documentElement.className += ' js';</script>
 </head>
 <body>
 
-<a href="#icerik" class="skip-link">İçeriğe geç</a>
+<a href="#icerik" class="atla">İçeriğe geç</a>
 
-<!-- ================= ÜST BAR ================= -->
-<header class="site-header" id="header">
-  <div class="wrap header-inner">
-    <a href="index.html" class="logo" aria-label="Ana sayfa">
-      <span class="logo-mark" aria-hidden="true">
-        <svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="6.5" r="3.4" fill="currentColor"/><path d="M6 13.5h20M16 13v14M11 27l5-7 5 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </span>
-      <span class="logo-text">
-        <strong>Fzt. Hasan Hüseyin Ördek</strong>
-        <small>Fizik Tedavi ve Rehabilitasyon</small>
-      </span>
+<!-- ===================== ÜST BAR ===================== -->
+<header class="bar ters" id="bar">
+  <div class="bar-ic">
+    <a href="index.html" class="marka" aria-label="Ana sayfa">
+      <b>Fzt. Hasan Hüseyin Ördek</b>
+      <span>Fizik Tedavi ve Rehabilitasyon</span>
     </a>
 
-    <nav class="nav" id="nav" aria-label="Ana menü">
+    <nav class="menu" aria-label="Ana menü">
+      <a href="index.html">Ana Sayfa</a>
       <a href="index.html#hakkinda">Hakkında</a>
       <a href="index.html#hizmetler">Hizmetler</a>
       <a href="index.html#pilates">Klinik Pilates</a>
       <a href="index.html#klinik">Kliniğimiz</a>
-      <a href="sss.html" class="aktif" aria-current="page">S.S.S.</a>
+      <a href="sss.html" aria-current="page">S.S.S.</a>
       <a href="iletisim.html">İletişim</a>
-      <a href="https://wa.me/905394882176" target="_blank" rel="noopener" class="btn btn-primary nav-cta">Randevu Al</a>
+      <a href="https://wa.me/905394882176" target="_blank" rel="noopener" class="dugme kucuk menu-cta">Randevu Al</a>
     </nav>
 
-    <button class="nav-toggle" id="navToggle" aria-label="Menüyü aç" aria-expanded="false" aria-controls="nav">
-      <span></span><span></span><span></span>
+    <button class="menu-ac" aria-label="Menüyü aç" aria-expanded="false" aria-controls="perde">
+      <i></i><i></i>
     </button>
   </div>
 </header>
 
+<nav class="menu-perde" id="perde" aria-label="Mobil menü">
+  <a href="index.html">Ana Sayfa</a>
+  <a href="index.html#hakkinda">Hakkında</a>
+  <a href="index.html#hizmetler">Hizmetler</a>
+  <a href="index.html#pilates">Klinik Pilates</a>
+  <a href="index.html#klinik">Kliniğimiz</a>
+  <a href="sss.html" aria-current="page">S.S.S.</a>
+  <a href="iletisim.html">İletişim</a>
+  <div class="perde-alt">
+    <span>0539 488 21 76</span>
+    <span>Subaşı Mah. Samandağ Cad. No: 226, Antakya</span>
+  </div>
+</nav>
+
 <main id="icerik">
 
-<!-- ================= SAYFA BAŞLIĞI ================= -->
-<section class="page-banner">
-  <div class="wrap narrow">
-    <nav class="breadcrumb" aria-label="Konum">
-      <a href="index.html">Ana Sayfa</a><span aria-hidden="true">›</span><span>Sık Sorulan Sorular</span>
-    </nav>
-    <h1>Sık Sorulan Sorular</h1>
-    <p class="lead">
-      Seanslar, randevu ve hazırlık hakkında en çok merak edilenleri topladık.
+<!-- ===================== SAYFA BAŞLIĞI ===================== -->
+<section class="bolum gece" data-bar="ters" style="padding-block:clamp(120px,16vw,190px) clamp(56px,8vw,96px)">
+  <div class="wrap dar">
+    <span class="etiket ters">Sık Sorulan Sorular</span>
+    <h1 class="buyuk" style="margin-bottom:.3em">Merak edilenler</h1>
+    <p class="giris ters">
+      Seanslar, randevu ve hazırlık hakkında en çok sorulanları topladık.
       Cevabını bulamadığınız bir şey olursa çekinmeden arayın.
     </p>
   </div>
 </section>
 
-<!-- ================= SORULAR ================= -->
-<section class="section">
-  <div class="wrap narrow">
+<!-- ===================== SORULAR ===================== -->
+<section class="bolum">
+  <div class="wrap dar">
 
-    <h2 class="faq-baslik reveal">Seanslar</h2>
-    <div class="faq reveal">
+    <div class="sss-grup bel">
+      <h2>Seanslar</h2>
       <!-- TODO: Seans süresi ve seans sayısı bilgilerini Hasan Hüseyin Bey ile teyit et -->
-      <details>
+      <details class="soru">
         <summary>Bir seans ne kadar sürüyor?</summary>
-        <p>Seanslar ortalama 45–60 dakika sürer. Süre, uygulanacak programa ve kişinin durumuna göre değişebilir.</p>
+        <div class="cevap"><p>Seanslar ortalama 45–60 dakika sürer. Süre, uygulanacak programa ve kişinin durumuna göre değişebilir.</p></div>
       </details>
-      <details>
+      <details class="soru">
         <summary>Kaç seans gerekir?</summary>
-        <p>Bu, şikâyetin türüne ve süresine göre kişiden kişiye değişir. İlk seansta yapılan değerlendirmenin ardından tahmini bir program süresi paylaşılır ve süreç içinde birlikte gözden geçirilir.</p>
+        <div class="cevap"><p>Bu, şikâyetin türüne ve süresine göre kişiden kişiye değişir. İlk seansta yapılan değerlendirmenin ardından tahmini bir program süresi paylaşılır ve süreç içinde birlikte gözden geçirilir.</p></div>
       </details>
-      <details>
+      <details class="soru">
         <summary>İlk seansta ne oluyor?</summary>
-        <p>İlk seans büyük ölçüde değerlendirmeye ayrılır. Şikâyetin nasıl başladığı, günlük hayatta neyi zorlaştırdığı konuşulur; duruş ve hareket analizi yapılır. Program bu değerlendirmenin üzerine kurulur.</p>
+        <div class="cevap"><p>İlk seans büyük ölçüde değerlendirmeye ayrılır. Şikâyetin nasıl başladığı, günlük hayatta neyi zorlaştırdığı konuşulur; duruş ve hareket analizi yapılır. Program bu değerlendirmenin üzerine kurulur.</p></div>
       </details>
-      <details>
+      <details class="soru">
         <summary>Uygulamalar ağrılı mı?</summary>
-        <p>Amaç ağrıyı artırmak değil azaltmaktır. Bazı manuel terapi tekniklerinde ve germe çalışmalarında geçici bir gerginlik hissedilebilir; rahatsız edici bir durum olduğunda seans sırasında belirtmeniz yeterli, uygulama ona göre ayarlanır.</p>
+        <div class="cevap"><p>Amaç ağrıyı artırmak değil azaltmaktır. Bazı manuel terapi tekniklerinde ve germe çalışmalarında geçici bir gerginlik hissedilebilir; rahatsız edici bir durum olduğunda seans sırasında belirtmeniz yeterli, uygulama ona göre ayarlanır.</p></div>
       </details>
-      <details>
+      <details class="soru">
         <summary>Seanslar haftada kaç gün olmalı?</summary>
-        <p>Genellikle haftada 2–3 gün önerilir, ancak bu da programa göre değişir. Sıklık, ilk değerlendirmede sizin uygunluğunuz da gözetilerek planlanır.</p>
+        <div class="cevap"><p>Genellikle haftada 2–3 gün önerilir, ancak bu da programa göre değişir. Sıklık, ilk değerlendirmede sizin uygunluğunuz da gözetilerek planlanır.</p></div>
       </details>
     </div>
 
-    <h2 class="faq-baslik reveal">Randevu ve Hazırlık</h2>
-    <div class="faq reveal">
-      <details>
+    <div class="sss-grup bel">
+      <h2>Randevu ve Hazırlık</h2>
+      <details class="soru">
         <summary>Randevu nasıl alıyorum?</summary>
-        <p>0539 488 21 76 numarasından telefonla arayabilir ya da WhatsApp'tan mesaj gönderebilirsiniz. Klinik randevu ile çalışır, önceden görüşmenizi rica ederiz.</p>
+        <div class="cevap"><p>0539 488 21 76 numarasından telefonla arayabilir ya da WhatsApp'tan mesaj gönderebilirsiniz. Klinik randevu ile çalışır, önceden görüşmenizi rica ederiz.</p></div>
       </details>
-      <details>
+      <details class="soru">
         <summary>Doktor raporu ya da MR getirmem gerekiyor mu?</summary>
-        <p>Zorunlu değil. Ancak elinizde MR, röntgen veya doktor raporu varsa getirmeniz değerlendirmeyi kolaylaştırır.</p>
+        <div class="cevap"><p>Zorunlu değil. Ancak elinizde MR, röntgen veya doktor raporu varsa getirmeniz değerlendirmeyi kolaylaştırır.</p></div>
       </details>
-      <details>
+      <details class="soru">
         <summary>Seansa ne giymeliyim?</summary>
-        <p>Hareket etmenizi kısıtlamayan rahat bir spor kıyafeti yeterli. Klinik pilates seansları için ayrıca kaymaz taban çorap öneriyoruz. Kliniğimizde soyunma kabini bulunuyor.</p>
+        <div class="cevap"><p>Hareket etmenizi kısıtlamayan rahat bir spor kıyafeti yeterli. Klinik pilates seansları için ayrıca kaymaz taban çorap öneriyoruz. Kliniğimizde soyunma kabini bulunuyor.</p></div>
       </details>
-      <details>
+      <details class="soru">
         <summary>Randevumu iptal etmem gerekirse ne yapmalıyım?</summary>
-        <p>Gelemeyeceğinizi fark ettiğiniz an haber vermeniz yeterli. Randevular birebir planlandığı için önceden bilgi vermeniz, saatin başka bir hastaya ayrılabilmesini sağlar.</p>
+        <div class="cevap"><p>Gelemeyeceğinizi fark ettiğiniz an haber vermeniz yeterli. Randevular birebir planlandığı için önceden bilgi vermeniz, saatin başka bir hastaya ayrılabilmesini sağlar.</p></div>
       </details>
-      <details>
+      <details class="soru">
         <summary>Klinikte otopark var mı?</summary>
         <!-- TODO: Otopark durumunu teyit et; yoksa bu soruyu kaldır -->
-        <p>Samandağ Caddesi üzerindeki klinik girişinin önüne araç bırakılabiliyor. Detay için arayabilirsiniz.</p>
+        <div class="cevap"><p>Samandağ Caddesi üzerindeki klinik girişinin önüne araç bırakılabiliyor. Detay için arayabilirsiniz.</p></div>
       </details>
     </div>
 
-    <h2 class="faq-baslik reveal">Klinik Pilates</h2>
-    <div class="faq reveal">
-      <details>
+    <div class="sss-grup bel">
+      <h2>Klinik Pilates</h2>
+      <details class="soru">
         <summary>Klinik pilates ile normal pilates arasındaki fark nedir?</summary>
-        <p>Klinik pilateste hareketler, fizyoterapist tarafından yapılan değerlendirmeye göre seçilir ve seans birebir yürütülür. Amaç genel kondisyondan çok, kişinin şikâyetine yönelik kas grubunu doğru şekilde çalıştırmaktır.</p>
+        <div class="cevap"><p>Klinik pilateste hareketler, fizyoterapist tarafından yapılan değerlendirmeye göre seçilir ve seans birebir yürütülür. Amaç genel kondisyondan çok, kişinin şikâyetine yönelik kas grubunu doğru şekilde çalıştırmaktır.</p></div>
       </details>
-      <details>
+      <details class="soru">
         <summary>Hiç spor yapmadım, klinik pilates yapabilir miyim?</summary>
-        <p>Evet. Yaylı aletlerde direnç ayarlanabildiği için program başlangıç seviyesine göre kurulabilir. Zorluk, siz ilerledikçe kademeli olarak artırılır.</p>
+        <div class="cevap"><p>Evet. Yaylı aletlerde direnç ayarlanabildiği için program başlangıç seviyesine göre kurulabilir. Zorluk, siz ilerledikçe kademeli olarak artırılır.</p></div>
       </details>
-      <details>
+      <details class="soru">
         <summary>Yaş sınırı var mı?</summary>
-        <p>Belirli bir yaş sınırı yok. Program, kişinin yaşı ve genel sağlık durumu gözetilerek düzenlenir.</p>
+        <div class="cevap"><p>Belirli bir yaş sınırı yok. Program, kişinin yaşı ve genel sağlık durumu gözetilerek düzenlenir.</p></div>
       </details>
-      <details>
+      <details class="soru">
         <summary>Gebelikte klinik pilates yapılabilir mi?</summary>
-        <p>Takip eden hekimin onayı ve klinikte yapılacak değerlendirme sonrasında, gebeliğe uygun bir programla çalışılabilir. Karar her zaman kişiye özeldir.</p>
+        <div class="cevap"><p>Takip eden hekimin onayı ve klinikte yapılacak değerlendirme sonrasında, gebeliğe uygun bir programla çalışılabilir. Karar her zaman kişiye özeldir.</p></div>
       </details>
     </div>
 
-    <h2 class="faq-baslik reveal">Ödeme</h2>
-    <div class="faq reveal">
+    <div class="sss-grup bel">
+      <h2>Ödeme</h2>
       <!-- TODO: Ödeme ve SGK bilgilerini Hasan Hüseyin Bey ile teyit et; yanlışsa bu bölümü düzelt -->
-      <details>
+      <details class="soru">
         <summary>Ücretler nedir?</summary>
-        <p>Ücret, planlanan programa ve seans sayısına göre değişir. Güncel bilgi için telefonla ulaşabilirsiniz.</p>
+        <div class="cevap"><p>Ücret, planlanan programa ve seans sayısına göre değişir. Güncel bilgi için telefonla ulaşabilirsiniz.</p></div>
       </details>
-      <details>
+      <details class="soru">
         <summary>SGK karşılıyor mu?</summary>
-        <p>Kliniğimiz özel çalışmaktadır. Ödeme ve fatura koşulları hakkında bilgi almak için lütfen arayın.</p>
+        <div class="cevap"><p>Kliniğimiz özel çalışmaktadır. Ödeme ve fatura koşulları hakkında bilgi almak için lütfen arayın.</p></div>
       </details>
     </div>
 
-    <p class="disclaimer">
+    <p class="giris bel" style="font-size:.88rem; max-width:64ch">
       Bu sayfadaki bilgiler genel bilgilendirme amaçlıdır ve hekim muayenesinin yerine geçmez.
       Uygulanacak program, klinikte yapılan değerlendirme sonrasında belirlenir.
     </p>
   </div>
 </section>
 
-<!-- ================= KAPANIŞ ÇAĞRISI ================= -->
-<section class="section section-dark cta-band">
-  <div class="wrap narrow cta-inner reveal">
-    <p class="eyebrow light">Hâlâ soru mu var?</p>
-    <h2>Bize sorun</h2>
-    <p class="lead-dark">
-      Aradığınız cevabı bulamadıysanız telefonla ya da WhatsApp'tan yazın;
-      şikâyetinize göre bilgi verelim.
+<!-- ===================== KAPANIŞ ===================== -->
+<section class="bolum kagit kapanis">
+  <div class="wrap dar">
+    <span class="etiket bel">Merak ettikleriniz</span>
+    <h2 class="buyuk bel">Size yardımcı olalım.</h2>
+    <p class="giris bel bel-gec">
+      Sorularınız için telefonla ya da WhatsApp üzerinden bize ulaşın;
+      ihtiyacınıza uygun bilgileri birlikte netleştirelim.
     </p>
-    <div class="hero-actions cta-actions">
-      <a href="https://wa.me/905394882176" target="_blank" rel="noopener" class="btn btn-whatsapp btn-lg">WhatsApp'tan Yaz</a>
-      <a href="iletisim.html" class="btn btn-outline-light btn-lg">İletişim ve Konum</a>
+    <div class="dugmeler bel bel-gec2" style="margin-top:34px">
+      <a href="https://wa.me/905394882176" target="_blank" rel="noopener" class="dugme wa">WhatsApp'tan yaz</a>
+      <a href="iletisim.html" class="dugme hayalet">İletişim ve konum</a>
     </div>
   </div>
 </section>
 
 </main>
 
-<!-- ================= FOOTER ================= -->
-<footer class="site-footer">
-  <div class="wrap footer-grid">
+<!-- ===================== ALT BİLGİ ===================== -->
+<footer class="alt" data-bar="ters">
+  <div class="wrap alt-izgara">
     <div>
-      <p class="footer-brand">Fzt. Hasan Hüseyin Ördek</p>
-      <p class="footer-sub">Fizik Tedavi ve Rehabilitasyon · Klinik Pilates</p>
+      <p class="alt-marka">Fzt. Hasan Hüseyin Ördek</p>
+      <p style="margin:0">Fizik Tedavi ve Rehabilitasyon · Klinik Pilates</p>
     </div>
-    <nav class="footer-nav" aria-label="Alt menü">
-      <a href="index.html#hakkinda">Hakkında</a>
-      <a href="index.html#hizmetler">Hizmetler</a>
-      <a href="index.html#pilates">Klinik Pilates</a>
-      <a href="index.html#klinik">Kliniğimiz</a>
-      <a href="sss.html">S.S.S.</a>
-      <a href="iletisim.html">İletişim</a>
-    </nav>
-    <div class="footer-contact">
-      <a href="tel:+905394882176">0539 488 21 76</a>
-      <span>Subaşı Mah. Samandağ Cad. No: 226, Antakya</span>
+    <div>
+      <h4>Sayfalar</h4>
+      <nav class="alt-liste" aria-label="Alt menü">
+        <a href="index.html#hakkinda">Hakkında</a>
+        <a href="index.html#hizmetler">Hizmetler</a>
+        <a href="index.html#pilates">Klinik Pilates</a>
+        <a href="index.html#klinik">Kliniğimiz</a>
+        <a href="sss.html">S.S.S.</a>
+        <a href="iletisim.html">İletişim</a>
+      </nav>
+    </div>
+    <div>
+      <h4>İletişim</h4>
+      <div class="alt-liste">
+        <a href="tel:+905394882176">0539 488 21 76</a>
+        <span>Subaşı Mah. Samandağ Cad. No: 226<br>Antakya / Hatay</span>
+      </div>
     </div>
   </div>
-  <div class="wrap footer-bottom">
-    <span>&copy; <span id="yil">2026</span> Fzt. Hasan Hüseyin Ördek. Tüm hakları saklıdır.</span>
+  <div class="wrap alt-son">
+    <span>&copy; <span data-yil>2026</span> Fzt. Hasan Hüseyin Ördek. Tüm hakları saklıdır.</span>
     <span>Sitedeki bilgiler tanıtım amaçlıdır, tıbbi tavsiye yerine geçmez.</span>
   </div>
 </footer>
 
-<!-- ================= MOBİL ALT BAR ================= -->
-<div class="mobile-bar">
+<!-- ===================== MOBİL ALT ÇUBUK ===================== -->
+<div class="mobil-cubuk">
   <a href="tel:+905394882176">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
     Ara
@@ -228,7 +241,6 @@
   </a>
 </div>
 
-<!-- Google'ın soruları arama sonucunda gösterebilmesi için yapısal veri -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
