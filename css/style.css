@@ -732,7 +732,23 @@ a.ikart-wa:hover{ border-color:rgba(37,211,102,.8); box-shadow:0 24px 54px -32px
   .alt-izgara{ grid-template-columns:1fr; gap:34px; }
   .alt-son{ justify-content:flex-start; }
   .soru .cevap p{ padding-right:0; }
-  .bt-ok.geri{ left:8px; } .bt-ok.ileri{ right:8px; }
+  /* Mobil büyüteç: görsel ekranı genişletmesin, yön düğmeleri görselin üstünde kalsın. */
+  .buyutec{ padding:16px; overflow:hidden; }
+  .buyutec figure{
+    position:relative; z-index:1; width:100%; min-width:0;
+    max-width:calc(100vw - 32px);
+  }
+  .buyutec img{
+    width:auto; height:auto; max-width:100%;
+    max-height:min(78vh,calc(100svh - 132px));
+  }
+  .buyutec figcaption{ max-width:100%; text-align:center; overflow-wrap:anywhere; }
+  .bt-ok,.bt-kapat{ z-index:3; }
+  .bt-ok{
+    width:44px; height:44px; margin-top:-22px;
+    background:rgba(8,28,58,.72); box-shadow:0 8px 24px rgba(0,0,0,.28);
+  }
+  .bt-ok.geri{ left:10px; } .bt-ok.ileri{ right:10px; }
   .manifesto p{ max-width:none; }
 
   /* Alt çubuk */
