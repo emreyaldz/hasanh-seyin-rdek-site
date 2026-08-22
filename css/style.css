@@ -11,8 +11,7 @@
   --beyaz:      #FFFFFF;
   --kagit:      #EAF4FB;   /* buz mavisi */
   --kagit-2:    #D6E9F7;
-  --vurgu:      #0F5A8E;   /* kapanış bandı — sayfanın tek dolu marka rengi alanı */
-  --vurgu-yazi: rgba(255,255,255,.82);
+  --kagit-cizgi: rgba(15,46,95,.18);   /* buz mavisi bölümlerin üst sınırı */
 
   /* Metin */
   --metin:          #12283F;
@@ -276,22 +275,10 @@ p{ margin:0 0 1em; }
 .bolum.dar-ust{ padding-top:clamp(56px,8vw,96px); }
 .bolum.kagit{ background:var(--kagit); }
 .bolum.gece{ background:linear-gradient(168deg, var(--koyu) 0%, var(--siyah) 62%); color:#fff; }
-/* Kapanış bandı: üstteki beyaz bölümden renk, alttaki lacivert alt bilgiden
-   parlaklık farkıyla ayrılır. Önceden kapanış da alt bilgi de lacivertti
-   ve ikisi tek bir blok gibi görünüyordu. */
-.bolum.vurgu{ background:var(--vurgu); color:#fff; }
-.bolum.vurgu .buyuk,.bolum.vurgu .orta{ color:#fff; }
-.bolum.vurgu .giris{ color:var(--vurgu-yazi); }
-.bolum.vurgu .etiket{ color:#BEDDF6; }
-/* Mavi zeminde açık zemine göre ayarlanmış öğelerin karşılıkları */
-.bolum.vurgu .olcut-sirasi,
-.bolum.vurgu .olcut{ border-color:rgba(255,255,255,.24); }
-.bolum.vurgu .olcut span{ color:var(--vurgu-yazi); }
-.bolum.vurgu .metin-link{ color:#BEDDF6; }
-.bolum.vurgu .metin-link:hover{ color:#fff; }
-.bolum.vurgu .cerceve{ box-shadow:0 30px 80px -30px rgba(4,26,45,.55); }
-.bolum.vurgu .liste-cizgi li{ border-color:rgba(255,255,255,.24); }
-.bolum.vurgu .liste-cizgi svg{ color:#BEDDF6; }
+/* Kapanış buz mavisi: üstteki beyaz bölümden ince çizgiyle, alttaki lacivert
+   alt bilgiden renk zıtlığıyla ayrılır. Önceden kapanış da alt bilgi de
+   lacivertti ve ikisi tek bir blok gibi görünüyordu. */
+.bolum.kagit.kapanis{ border-top:1px solid var(--kagit-cizgi); }
 .bolum.gece .orta,.bolum.gece .buyuk{ color:#fff; }
 
 .bolum-bas{ max-width:24ch; margin-bottom:clamp(40px,6vw,72px); }
@@ -537,9 +524,8 @@ a.ikart:hover{ background:rgba(255,255,255,.06); transform:translateY(-5px); bor
 .kapanis .dugmeler{ justify-content:center; }
 .kapanis .giris{ margin-inline:auto; }
 
-/* Mavi bantta cam buton: beyaz çerçeve, dolduğunda beyaz zemin */
-.vurgu .dugme.hayalet{ --dg-bg:transparent; --dg-fg:#fff; --dg-cizgi:rgba(255,255,255,.42); }
-.vurgu .dugme.hayalet:hover{ --dg-bg:#fff; --dg-fg:var(--vurgu); --dg-cizgi:#fff; }
+/* Buz mavisi zeminde hayalet buton biraz daha belirgin çerçeve ister */
+.kagit .dugme.hayalet{ --dg-cizgi:var(--kagit-cizgi); }
 
 /* ===========================================================
    ALT BİLGİ
