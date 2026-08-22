@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+
+# TODO: Domain baglandiktan sonra asagidaki satirin basindaki # kaldirilip
+# adres gercek domainle degistirilecek.
+# Sitemap: https://ORNEK-DOMAIN.com/sitemap.xml

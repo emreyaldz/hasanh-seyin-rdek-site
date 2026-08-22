@@ -1,0 +1,146 @@
+# Fzt. Hasan Hüseyin Ördek — Fizik Tedavi ve Klinik Pilates
+
+Üç sayfalık tanıtım sitesi. Düz HTML + CSS + JavaScript; derleme adımı yok,
+dosyaları GitHub'a atmak yayınlamak için yeterli.
+
+## Klasör yapısı
+
+```
+index.html          Ana sayfa (hakkında, hizmetler, klinik pilates, galeri)
+sss.html            Sık sorulan sorular
+iletisim.html       İletişim, adres, harita, randevu öncesi bilgiler
+css/style.css       Tasarım (üç sayfa da bunu kullanır)
+js/main.js          Menü, galeri, animasyonlar (üç sayfa da bunu kullanır)
+img/                Web için optimize edilmiş görseller (WebP)
+Resimler/           Orijinal WhatsApp fotoğrafları (yedek)
+robots.txt          Arama motoru yönergesi
+sitemap.xml         Site haritası (üç sayfa)
+.nojekyll           GitHub Pages'in dosyalara karışmasını engeller
+```
+
+### Üç sayfa nasıl bağlı?
+
+Ortak parçalar (üst menü, footer, mobil alt bar) her sayfada **ayrı ayrı** duruyor —
+derleme adımı olmadığı için şablon sistemi yok. Menüde bir değişiklik yaparsan
+**üç dosyada da** yapman gerekir. Aranacak yer: her dosyada `<nav class="nav"` ve
+`<nav class="footer-nav"` blokları.
+
+Ana sayfadaki menü linkleri `#hakkinda` gibi çıpalar; alt sayfalarda aynı linkler
+`index.html#hakkinda` şeklinde. Alt sayfada bulunulan menü öğesine `class="aktif"`
+veriliyor, mavi renkte görünüyor.
+
+## Yerelde çalıştırma
+
+Klasörde bir terminal açıp:
+
+```bash
+python -m http.server 5500
+```
+
+Sonra tarayıcıdan `http://localhost:5500` adresine gir.
+
+> `index.html` dosyasına çift tıklayarak da açılır, ama harita ve bazı özellikler
+> düzgün çalışmayabilir; sunucu ile açmak daha doğru.
+
+## GitHub Pages'e yayınlama
+
+1. GitHub'da yeni bir repo aç — adı Türkçe karakter içermesin
+   (örn. `hasanhuseyinordek-fizyoterapi`).
+2. Bu klasörde:
+
+```bash
+git init && git add . && git commit -m "Site ilk sürüm"
+```
+
+3. Repoyu bağla ve gönder:
+
+```bash
+git remote add origin https://github.com/KULLANICI-ADIN/REPO-ADI.git
+```
+
+```bash
+git branch -M main && git push -u origin main
+```
+
+4. GitHub'da **Settings → Pages → Source: Deploy from a branch → main / (root)** seç.
+5. Birkaç dakika içinde site `https://KULLANICI-ADIN.github.io/REPO-ADI/` adresinde açılır.
+
+### Güncelleme
+
+Dosyayı değiştir, sonra:
+
+```bash
+git add . && git commit -m "Güncelleme" && git push
+```
+
+Site 1-2 dakika içinde kendini yeniler.
+
+### Domain bağlama
+
+Domain aldıktan sonra: **Settings → Pages → Custom domain** kısmına domaini yaz.
+GitHub klasöre bir `CNAME` dosyası ekler. Ardından domain sağlayıcının DNS panelinde:
+
+| Tip | İsim | Değer |
+|-----|------|-------|
+| A | @ | 185.199.108.153 |
+| A | @ | 185.199.109.153 |
+| A | @ | 185.199.110.153 |
+| A | @ | 185.199.111.153 |
+| CNAME | www | KULLANICI-ADIN.github.io |
+
+DNS yayılınca Pages ayarlarından **Enforce HTTPS** kutusunu işaretle.
+
+Domain bağlandıktan sonra **üç HTML dosyasındaki** `canonical` ve `og:image`
+etiketlerini, ayrıca `sitemap.xml` ve `robots.txt` dosyalarındaki adresi
+gerçek domainle güncelle.
+
+---
+
+## ⚠️ Yayına almadan önce tamamlanacaklar
+
+Üç HTML dosyasında da `TODO` yazan yerler var, hepsi bu listede.
+Hepsini birden görmek için: `grep -n TODO *.html`
+
+| # | Konu | Nerede |
+|---|------|--------|
+| 1 | **Hasan Hüseyin Bey'in portre fotoğrafı** — şu an yerinde geçici olarak tedavi odası fotoğrafı duruyor | `index.html` → Hakkında |
+| 2 | **Gerçek özgeçmiş** — üniversite, mezuniyet yılı, deneyim, sertifikalar | `index.html` → Hakkında |
+| 3 | **Çalışma saatleri** — şu an "Pzt–Cmt 09:00–19:00" varsayımı yazılı | `iletisim.html` + yapısal veri |
+| 4 | **İl/ilçe teyidi** — Antakya/Hatay olarak yazıldı | `iletisim.html`, footer, yapısal veri |
+| 5 | **Seans süresi ve seans sayısı** bilgileri | `sss.html` |
+| 5b | **Otopark** ve **ödeme / SGK** cevapları — varsayımla yazıldı, teyit şart | `sss.html` |
+| 6 | **Google Haritalar işletme kaydı** — varsa gömülü haritanın adresini gerçek kayıtla değiştir | `iletisim.html` içindeki `iframe` |
+| 7 | **Instagram / sosyal medya** hesabı varsa footer'a eklenecek | footer |
+| 8 | **Adres etiketleri** — `canonical`, `og:image`, `sitemap.xml` ve `robots.txt` içindeki `ORNEK-DOMAIN.com` yerine gerçek adres yazılacak. Yanlış adres SEO'ya zarar verdiği için şimdilik devre dışı bırakıldı. | `index.html` `<head>`, `sitemap.xml`, `robots.txt` |
+
+## Görselleri yeniden üretmek
+
+`Resimler/` klasörüne yeni fotoğraf eklenirse, Pillow ile küçültüp WebP'ye çevir:
+
+```bash
+python -c "from PIL import Image, ImageOps; im=ImageOps.exif_transpose(Image.open('Resimler/yeni.jpeg')).convert('RGB'); im.thumbnail((1400,1400)); im.save('img/yeni.webp','WEBP',quality=80,method=6)"
+```
+
+Galeri görselleri için ayrıca `760px`'lik bir `-sm.webp` sürümü üretilmeli.
+
+## Telefon ve WhatsApp bağlantılarının davranışı
+
+- **WhatsApp linkleri** (`wa.me`) her zaman yeni sekmede açılır (`target="_blank"`).
+- **Telefon linkleri** (`tel:`) cihaza göre davranır: dokunmatik cihazlarda
+  tıklanabilir ve arama ekranını açar; masaüstünde `js/main.js` bağlantıyı
+  kaldırır, numara sadece metin olarak kalır. Sebep: masaüstünde `tel:` protokolünü
+  karşılayacak uygulama çoğu zaman yok, tıklayınca hiçbir şey olmuyordu.
+- Eylem adı taşıyan iki buton (`iletisim.html` içindeki **Hemen Ara** ve
+  **Konumu Sor**) masaüstünde numarayı gösterir. Bunu `data-tel-metin` özniteliği
+  sağlıyor; başka bir butona da aynı davranış isteniyorsa o özniteliği eklemek yeterli.
+- Ayrım ekran genişliğine değil `(hover: none), (pointer: coarse)` medya sorgusuna
+  bakar; yani tarayıcıyı küçültmek bağlantıyı geri getirmez, gerçek dokunmatik cihaz gerekir.
+
+## Notlar
+
+- Sağlık hizmeti tanıtımında sonuç vaat eden ifadeler ("kesin çözüm", "garantili
+  tedavi") ve hasta öncesi/sonrası fotoğrafları mevzuata takılabilir. Metinler
+  bilgilendirici tonda yazıldı, bu şekilde korunması önerilir.
+- Telefon numarası üç sayfada da birden fazla yerde geçiyor (menü butonu, hero,
+  iletişim kartları, mobil alt bar, footer). Değişirse üç dosyada birden
+  `905394882176` ve `0539 488 21 76` araması yapman gerekir.
