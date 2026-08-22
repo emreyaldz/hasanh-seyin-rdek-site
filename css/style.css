@@ -509,7 +509,7 @@ p{ margin:0 0 1em; }
 /* ===========================================================
    İLETİŞİM
    =========================================================== */
-.iletisim-hero{ padding-block:clamp(120px,16vw,190px) clamp(64px,8vw,96px); }
+.iletisim-hero{ padding-block:clamp(100px,12vw,145px) clamp(48px,6vw,68px); }
 .iletisim-hero .bolum-bas{ margin-bottom:0; }
 .iletisim-kartlar{ padding:clamp(70px,8vw,108px) 0; background:var(--beyaz); }
 .iletisim-izgara{ display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
