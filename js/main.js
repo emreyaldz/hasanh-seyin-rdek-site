@@ -428,7 +428,7 @@
   cerezBant.innerHTML =
     '<div class="cerez-metin">' +
       '<strong>Gizliliğiniz sizin kontrolünüzde</strong>' +
-      '<p>Tercihinizi hatırlamak için zorunlu yerel depolama kullanıyoruz. Google Haritalar yalnızca izin verirseniz yüklenir. <a href="cerez-politikasi.html">Ayrıntılı bilgi</a></p>' +
+      '<p>Tercihinizi hatırlamak için zorunlu yerel depolama kullanıyoruz. Google Haritalar yalnızca izin verirseniz yüklenir. <a href="/cerez-politikasi/">Ayrıntılı bilgi</a></p>' +
     '</div>' +
     '<div class="cerez-eylemler">' +
       '<button type="button" class="cerez-eylem" data-cerez-kabul>Tümünü kabul et</button>' +

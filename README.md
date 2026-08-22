@@ -22,28 +22,30 @@ döngüsünde çalışıyor.
 ## Klasör yapısı
 
 ```
-index.html          Ana sayfa (hakkında, hizmetler, klinik pilates, galeri)
-sss.html            Sık sorulan sorular
-iletisim.html       İletişim, adres, harita, randevu öncesi bilgiler
-css/style.css       Tasarım (üç sayfa da bunu kullanır)
-js/main.js          Menü, galeri, animasyonlar (üç sayfa da bunu kullanır)
+index.html                    Ana sayfa (hakkında, hizmetler, klinik pilates, galeri)
+sss/index.html                Sık sorulan sorular (`/sss/`)
+iletisim/index.html           İletişim, adres, harita (`/iletisim/`)
+gizlilik-kvkk/index.html      Gizlilik Politikası
+kullanim-kosullari/index.html Kullanım Koşulları
+cerez-politikasi/index.html   Çerez Politikası
+css/style.css                 Ortak tasarım
+js/main.js                    Menü, galeri, animasyonlar ve çerez tercihleri
 img/                Web için optimize edilmiş görseller (WebP)
 Resimler/           Orijinal WhatsApp fotoğrafları (yedek)
 robots.txt          Arama motoru yönergesi
-sitemap.xml         Site haritası (üç sayfa)
+sitemap.xml         Temiz adresleri içeren site haritası
 .nojekyll           GitHub Pages'in dosyalara karışmasını engeller
 ```
 
-### Üç sayfa nasıl bağlı?
+### Sayfalar nasıl bağlı?
 
 Ortak parçalar (üst menü, footer, mobil alt bar) her sayfada **ayrı ayrı** duruyor —
 derleme adımı olmadığı için şablon sistemi yok. Menüde bir değişiklik yaparsan
-**üç dosyada da** yapman gerekir. Aranacak yer: her dosyada `<nav class="nav"` ve
-`<nav class="footer-nav"` blokları.
+**tüm sayfalarda** yapman gerekir.
 
-Ana sayfadaki menü linkleri `#hakkinda` gibi çıpalar; alt sayfalarda aynı linkler
-`index.html#hakkinda` şeklinde. Alt sayfada bulunulan menü öğesine `class="aktif"`
-veriliyor, mavi renkte görünüyor.
+Ana sayfadaki menü linkleri `#hakkinda` gibi çıpalar; alt sayfalarda aynı bağlantılar
+`/#hakkinda` şeklindedir. Sayfalar klasör tabanlı temiz adreslerle açılır; URL'de
+`.html` görünmez.
 
 ## Yerelde çalıştırma
 
@@ -121,11 +123,11 @@ Hepsini birden görmek için: `grep -n TODO *.html`
 |---|------|--------|
 | 1 | **Hasan Hüseyin Bey'in portre fotoğrafı** — şu an yerinde geçici olarak tedavi odası fotoğrafı duruyor | `index.html` → Hakkında |
 | 2 | **Gerçek özgeçmiş** — üniversite, mezuniyet yılı, deneyim, sertifikalar | `index.html` → Hakkında |
-| 3 | **Çalışma saatleri** — şu an "Pzt–Cmt 09:00–19:00" varsayımı yazılı | `iletisim.html` + yapısal veri |
-| 4 | **İl/ilçe teyidi** — Antakya/Hatay olarak yazıldı | `iletisim.html`, footer, yapısal veri |
-| 5 | **Seans süresi ve seans sayısı** bilgileri | `sss.html` |
-| 5b | **Otopark** ve **ödeme / SGK** cevapları — varsayımla yazıldı, teyit şart | `sss.html` |
-| 6 | **Google Haritalar işletme kaydı** — varsa gömülü haritanın adresini gerçek kayıtla değiştir | `iletisim.html` içindeki `iframe` |
+| 3 | **Çalışma saatleri** — şu an "Pzt–Cmt 09:00–19:00" varsayımı yazılı | `iletisim/index.html` + yapısal veri |
+| 4 | **İl/ilçe teyidi** — Antakya/Hatay olarak yazıldı | `iletisim/index.html`, footer, yapısal veri |
+| 5 | **Seans süresi ve seans sayısı** bilgileri | `sss/index.html` |
+| 5b | **Otopark** ve **ödeme / SGK** cevapları — varsayımla yazıldı, teyit şart | `sss/index.html` |
+| 6 | **Google Haritalar işletme kaydı** — varsa gömülü haritanın adresini gerçek kayıtla değiştir | `iletisim/index.html` içindeki `iframe` |
 | 7 | **Instagram / sosyal medya** hesabı varsa footer'a eklenecek | footer |
 | 8 | **Adres etiketleri** — `canonical`, `og:image`, `sitemap.xml` ve `robots.txt` içindeki `ORNEK-DOMAIN.com` yerine gerçek adres yazılacak. Yanlış adres SEO'ya zarar verdiği için şimdilik devre dışı bırakıldı. | `index.html` `<head>`, `sitemap.xml`, `robots.txt` |
 
@@ -146,7 +148,7 @@ Galeri görselleri için ayrıca `760px`'lik bir `-sm.webp` sürümü üretilmel
   tıklanabilir ve arama ekranını açar; masaüstünde `js/main.js` bağlantıyı
   kaldırır, numara sadece metin olarak kalır. Sebep: masaüstünde `tel:` protokolünü
   karşılayacak uygulama çoğu zaman yok, tıklayınca hiçbir şey olmuyordu.
-- Eylem adı taşıyan iki buton (`iletisim.html` içindeki **Hemen Ara** ve
+- Eylem adı taşıyan iki buton (`iletisim/index.html` içindeki **Hemen Ara** ve
   **Konumu Sor**) masaüstünde numarayı gösterir. Bunu `data-tel-metin` özniteliği
   sağlıyor; başka bir butona da aynı davranış isteniyorsa o özniteliği eklemek yeterli.
 - Ayrım ekran genişliğine değil `(hover: none), (pointer: coarse)` medya sorgusuna
