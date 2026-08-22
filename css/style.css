@@ -236,7 +236,10 @@ p{ margin:0 0 1em; }
 }
 
 .kahraman-ic{ position:relative; }
-.kahraman h1{ margin:0 0 26px; }
+.kahraman h1{
+  margin:0 0 26px;
+  transform:translateY(clamp(-18px,-1.2vw,-10px));
+}
 .kahraman h1 .sat{
   display:block; overflow:hidden;
 }
