@@ -11,10 +11,12 @@
   --beyaz:      #FFFFFF;
   --kagit:      #EAF4FB;   /* buz mavisi */
   --kagit-2:    #D6E9F7;
+  --krem:       #F5EFE4;   /* kapanış bölümü — soğuk mavilerin arasında sıcak bir mola */
+  --krem-cizgi: rgba(15,46,95,.22);
 
   /* Metin */
   --metin:          #12283F;
-  --metin-2:        #55708C;
+  --metin-2:        #4F6780;   /* beyaz 5.86, buz 5.25, krem 5.12 kontrast */
   --metin-ters:     #FFFFFF;
   --metin-ters-2:   rgba(232,242,252,.70);
 
@@ -274,6 +276,9 @@ p{ margin:0 0 1em; }
 .bolum.dar-ust{ padding-top:clamp(56px,8vw,96px); }
 .bolum.kagit{ background:var(--kagit); }
 .bolum.gece{ background:linear-gradient(168deg, var(--koyu) 0%, var(--siyah) 62%); color:#fff; }
+/* Krem kapanış: üstteki beyaz bölümden ince çizgiyle, alttaki lacivert
+   alt bilgiden renk zıtlığıyla ayrılır. Önceden ikisi de lacivertti ve birbirine karışıyordu. */
+.bolum.krem{ background:var(--krem); border-top:1px solid var(--krem-cizgi); }
 .bolum.gece .orta,.bolum.gece .buyuk{ color:#fff; }
 
 .bolum-bas{ max-width:24ch; margin-bottom:clamp(40px,6vw,72px); }
@@ -519,10 +524,15 @@ a.ikart:hover{ background:rgba(255,255,255,.06); transform:translateY(-5px); bor
 .kapanis .dugmeler{ justify-content:center; }
 .kapanis .giris{ margin-inline:auto; }
 
+/* Krem zeminde hayalet buton daha belirgin bir çerçeve ister */
+.krem .dugme.hayalet{ --dg-cizgi:var(--krem-cizgi); }
+.krem .dugme.hayalet:hover{ --dg-bg:var(--siyah); --dg-fg:#fff; --dg-cizgi:var(--siyah); }
+
 /* ===========================================================
    ALT BİLGİ
    =========================================================== */
-.alt{ background:var(--siyah); color:var(--metin-ters-2); padding:72px 0 34px; font-size:.94rem; }
+.alt{ background:var(--siyah); color:var(--metin-ters-2); padding:72px 0 34px; font-size:.94rem;
+      border-top:3px solid var(--koyu); }
 .alt-izgara{ display:grid; grid-template-columns:1.6fr 1fr 1fr; gap:40px; padding-bottom:44px; }
 .alt-marka{ color:#fff; font-size:1.35rem; font-weight:700; letter-spacing:-.03em; margin:0 0 8px; }
 .alt h4{ color:#fff; font-size:.74rem; font-weight:700; letter-spacing:.15em; text-transform:uppercase; margin:0 0 16px; }
