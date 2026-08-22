@@ -8,13 +8,17 @@
 
   var webOrtami = /^https?:$/.test(window.location.protocol);
 
-  // Yayında eski .html adresiyle açılan sayfalarda uzantıyı adres çubuğundan kaldır.
-  if (webOrtami && /\.html$/.test(window.location.pathname)) {
-    window.history.replaceState(
-      null,
-      '',
-      window.location.pathname.slice(0, -5) + window.location.search + window.location.hash
-    );
+  // Yayında .html uzantısını kaldır; ana sayfa bölüm adreslerini kök adreste göster.
+  if (webOrtami) {
+    var temizYol = window.location.pathname.replace(/\.html$/, '');
+    if (/\/index$/.test(temizYol) && window.location.hash) temizYol = temizYol.slice(0, -5);
+    if (temizYol !== window.location.pathname) {
+      window.history.replaceState(
+        null,
+        '',
+        temizYol + window.location.search + window.location.hash
+      );
+    }
   }
 
   var azHareket = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -25,9 +29,14 @@
   // GitHub Pages üzerinde aynı bağlantılar uzantısız görünür.
   if (webOrtami) {
     var siteSayfasi = /^(index|sss|iletisim|gizlilik-kvkk|kullanim-kosullari|cerez-politikasi)\.html(?=([?#]|$))/;
+    var anaSayfaBolumu = /^(?:index\.html)?#(hakkinda|hizmetler|pilates|klinik)$/;
     secT('a[href]').forEach(function (baglanti) {
       var adres = baglanti.getAttribute('href');
-      if (siteSayfasi.test(adres)) baglanti.setAttribute('href', adres.replace('.html', ''));
+      if (anaSayfaBolumu.test(adres)) {
+        baglanti.setAttribute('href', './' + adres.slice(adres.indexOf('#')));
+      } else if (siteSayfasi.test(adres)) {
+        baglanti.setAttribute('href', adres.replace('.html', ''));
+      }
     });
   }
 

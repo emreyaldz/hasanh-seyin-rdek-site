@@ -46,7 +46,7 @@ derleme adımı olmadığı için şablon sistemi yok. Menüde bir değişiklik 
 Ana sayfadaki menü linkleri `#hakkinda` gibi çıpalar; alt sayfalarda aynı bağlantılar
 `index.html#hakkinda` şeklindedir. Dosyaya çift tıklayarak yerelde açıldığında bu
 bağlantılar normal çalışır. GitHub Pages üzerinde JavaScript bağlantılardaki uzantıyı
-otomatik kaldırır; URL'de `.html` görünmez.
+otomatik kaldırır; ana sayfa bölümleri `/#hakkinda` biçiminde görünür.
 
 ## Yerelde çalıştırma
 
